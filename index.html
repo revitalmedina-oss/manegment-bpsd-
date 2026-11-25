@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>תומך החלטות קליני BPSD | מודל DICE</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #F9F7F3;
+      --bg-surface: #FFFFFF;
+      --bg-pill: #F2EDE4;
+      --text-primary: #232624;
+      --text-secondary: #585E5A;
+      --accent-sage: #4A6359;
+      --accent-sage-dark: #384C44;
+      --accent-gold: #B89B72;
+      --border-subtle: rgba(184, 155, 114, 0.32);
+    }
+
+    body {
+      font-family: 'Heebo', sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      background-image:
+        radial-gradient(circle at 10% 10%, rgba(216, 203, 184, 0.25) 0%, transparent 45%),
+        radial-gradient(circle at 90% 90%, rgba(186, 201, 192, 0.25) 0%, transparent 45%);
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .font-serif-he {
+      font-family: 'Frank Ruhl Libre', serif;
+    }
+
+    .sage-bg { background-color: var(--accent-sage); }
+    .sage-bg-hover:hover { background-color: var(--accent-sage-dark); }
+    .sage-text { color: var(--accent-sage); }
+    .sage-border { border-color: var(--accent-sage); }
+    .gold-text { color: var(--accent-gold); }
+    .gold-border { border-color: var(--border-subtle); }
+    .pill-bg { background-color: var(--bg-pill); }
+
+    /* עיצוב תיבות סימון מותאמות */
+    .custom-check:checked + div {
+      background-color: #EEF3F0;
+      border-color: #4A6359;
+      box-shadow: 0 4px 12px rgba(74, 99, 89, 0.08);
+    }
+    .custom-check:checked + div .check-indicator {
+      background-color: #4A6359;
+      border-color: #4A6359;
+      color: white;
+    }
+
+    .danger-check:checked + div {
+      background-color: #FEF2F2;
+      border-color: #DC2626;
+    }
+    .danger-check:checked + div .check-indicator {
+      background-color: #DC2626;
+      border-color: #DC2626;
+      color: white;
+    }
+
+    /* התאמות להדפסה */
+    @media print {
+      body {
+        background: white !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #print-area {
+        display: block !important;
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#4A6359] selection:text-white">
+
+  <!-- פס עליון דק -->
+  <div class="h-1.5 w-full bg-gradient-to-l from-[#C7B293] via-[#4A6359] to-[#C7B293] no-print"></div>
+
+  <!-- כותרת ראשית וסרגל כלים מהיר -->
+  <header class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-4 no-print">
+    <div class="bg-white/90 backdrop-blur-md border gold-border rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full pill-bg sage-text text-xs font-medium mb-2">
+          <span class="w-2 h-2 rounded-full bg-[#B89B72]"></span>
+          <span>מערכת תומכת החלטות קליני (CDSS) &bull; מבוסס מודל DICE, NICE & Beers Criteria</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-bold text-[#232624]">
+          ניהול הפרעות התנהגות ופסיכולוגיות בדמנציה (BPSD)
+        </h1>
+        <p class="text-sm text-[#585E5A] mt-1">
+          כלי עזר מובנה לצוותים רפואיים, אחיות מומחיות בגריאטריה ומטפלים להערכה, שלילת גורמים הפיכים והתאמת התערבות
+        </p>
+      </div>
+
+      <!-- כפתורי כלים קליניים משלימים -->
+      <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+        <button onclick="openModal('cam')" class="px-3.5 py-2.5 rounded-xl border border-[#4A6359]/30 bg-[#F9F7F3] hover:bg-[#EEF3F0] sage-text text-xs sm:text-sm font-medium transition flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span>אומדן דליריום (CAM)</span>
+        </button>
+        <button onclick="openModal('painad')" class="px-3.5 py-2.5 rounded-xl border border-[#4A6359]/30 bg-[#F9F7F3] hover:bg-[#EEF3F0] sage-text text-xs sm:text-sm font-medium transition flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+          <span>סולם כאב (PAINAD)</span>
+        </button>
+        <button onclick="resetAll()" class="px-3 py-2.5 rounded-xl border border-stone-200 hover:bg-stone-100 text-stone-600 text-xs sm:text-sm transition" title="איפוס נתונים">
+          איפוס
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ניווט שלבי DICE -->
+  <nav class="max-w-6xl mx-auto px-4 sm:px-6 mb-6 no-print">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5">
+      <button onclick="goToStep(1)" id="tab-1" class="step-tab text-right p-3.5 rounded-xl border transition-all flex items-center gap-3 bg-[#4A6359] text-white border-[#4A6359] shadow-sm">
+        <span class="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center font-bold text-sm shrink-0">D</span>
+        <div>
+          <div class="text-xs opacity-80">שלב 1 &bull; Describe</div>
+          <div class="font-medium text-sm">זיהוי ודגלים אדומים</div>
+        </div>
+      </button>
+
+      <button onclick="goToStep(2)" id="tab-2" class="step-tab text-right p-3.5 rounded-xl border transition-all flex items-center gap-3 bg-white text-[#232624] gold-border hover:bg-[#F2EDE4]/50">
+        <span class="w-7 h-7 rounded-full pill-bg sage-text flex items-center justify-center font-bold text-sm shrink-0">I</span>
+        <div>
+          <div class="text-xs text-[#585E5A]">שלב 2 &bull; Investigate</div>
+          <div class="font-medium text-sm">בירור גורמים הפיכים</div>
+        </div>
+      </button>
+
+      <button onclick="goToStep(3)" id="tab-3" class="step-tab text-right p-3.5 rounded-xl border transition-all flex items-center gap-3 bg-white text-[#232624] gold-border hover:bg-[#F2EDE4]/50">
+        <span class="w-7 h-7 rounded-full pill-bg sage-text flex items-center justify-center font-bold text-sm shrink-0">C</span>
+        <div>
+          <div class="text-xs text-[#585E5A]">שלב 3 &bull; Create</div>
+          <div class="font-medium text-sm">תוכנית התערבות</div>
+        </div>
+      </button>
+
+      <button onclick="goToStep(4)" id="tab-4" class="step-tab text-right p-3.5 rounded-xl border transition-all flex items-center gap-3 bg-white text-[#232624] gold-border hover:bg-[#F2EDE4]/50">
+        <span class="w-7 h-7 rounded-full pill-bg sage-text flex items-center justify-center font-bold text-sm shrink-0">E</span>
+        <div>
+          <div class="text-xs text-[#585E5A]">שלב 4 &bull; Evaluate</div>
+          <div class="font-medium text-sm">מעקב וסיכום קליני</div>
+        </div>
+      </button>
+    </div>
+  </nav>
+
+  <!-- התראת דגל אדום גלובלית (מופיעה אוטומטית כשמסומן דגל אדום) -->
+  <div id="global-red-flag-banner" class="hidden max-w-6xl mx-auto px-4 sm:px-6 mb-6 no-print">
+    <div class="bg-red-50 border-r-4 border-red-600 rounded-xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="flex items-start gap-3">
+        <div class="p-2 bg-red-100 text-red-700 rounded-lg shrink-0 mt-0.5">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+        </div>
+        <div>
+          <h3 class="font-bold text-red-900 text-lg">התראת בטיחות קלינית: זוהו דגלים אדומים!</h3>
+          <p class="text-sm text-red-800 mt-0.5">
+            שינוי חד בהתנהגות או סימנים גופניים מחייבים <strong>שלילת דליריום (מצב בלבולי חד)</strong> ובירור רפואי דחוף לפני ייחוס ההתנהגות להתקדמות הדמנציה או מתן טיפול הרגעתי.
+          </p>
+        </div>
+      </div>
+      <button onclick="openModal('cam')" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-sm font-medium rounded-xl shrink-0 transition shadow-sm">
+        בצע אומדן CAM כעת
+      </button>
+    </div>
+  </div>
+
+  <!-- תוכן ראשי -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pb-16">
+
+    <!-- ==================== שלב 1: DESCRIBE ==================== -->
+    <section id="step-1" class="step-section space-y-6">
+      <!-- סינון דגלים אדומים -->
+      <div class="bg-white border gold-border rounded-2xl p-5 sm:p-7 shadow-sm">
+        <div class="flex items-center gap-2.5 mb-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+          <h2 class="text-xl sm:text-2xl font-bold text-[#232624]">סינון דגלים אדומים (שלילת דליריום ומצב חירום)</h2>
+        </div>
+        <p class="text-sm text-[#585E5A] mb-4">סמנו אם קיים אחד מהמצבים הבאים. סימון יפעיל הנחיית בירור רפואי מיידי:</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3" id="red-flags-list">
+          <!-- יאוכלס דינמית -->
+        </div>
+      </div>
+
+      <!-- בחירת סוג ההפרעה ההתנהגותית -->
+      <div class="bg-white border gold-border rounded-2xl p-5 sm:p-7 shadow-sm">
+        <h2 class="text-xl sm:text-2xl font-bold text-[#232624] mb-1">1. זיהוי והגדרת ההתנהגות המרכזית (Describe)</h2>
+        <p class="text-sm text-[#585E5A] mb-5">בחרו את ההתנהגות או התסמין הפסיכולוגי המרכזי המופיע אצל המטופל (ניתן לבחור יותר מאחד):</p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5" id="behaviors-list">
+          <!-- יאוכלס דינמית -->
+        </div>
+
+        <!-- פרטי הקשר, תדירות ועוצמה -->
+        <div class="mt-7 pt-6 border-t border-stone-200/70 grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-[#232624] mb-1.5">מתי מופיע / דפוס יומי (Context)</label>
+            <select id="ctx-timing" onchange="updateState()" class="w-full rounded-xl border border-stone-300 bg-[#F9F7F3] px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#4A6359]">
+              <option value="לא צוין דפוס קבוע">לא צוין דפוס קבוע</option>
+              <option value="שעות אחה״צ והערב (Sundowning)">שעות אחה״צ והערב (Sundowning)</option>
+              <option value="במהלך טיפול אישי (רחצה, הלבשה, החלפה)">במהלך טיפול אישי (רחצה, הלבשה, החלפה)</option>
+              <option value="בשעות הלילה / יקיצות מרובות">בשעות הלילה / יקיצות מרובות</option>
+              <option value="בסביבה רועשת / ריבוי מבקרים / שינוי שגרה">בסביבה רועשת / ריבוי מבקרים / שינוי שגרה</option>
+              <option value="בזמן בדידות / חוסר תעסוקה">בזמן בדידות / חוסר תעסוקה</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-[#232624] mb-1.5">תדירות ההתנהגות</label>
+            <select id="ctx-frequency" onchange="updateState()" class="w-full rounded-xl border border-stone-300 bg-[#F9F7F3] px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#4A6359]">
+              <option value="פחות מפעם בשבוע">פחות מפעם בשבוע</option>
+              <option value="מספר פעמים בשבוע">מספר פעמים בשבוע</option>
+              <option value="פעם ביום" selected>פעם ביום</option>
+              <option value="מספר פעמים ביום / מתמשך">מספר פעמים ביום / מתמשך</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-[#232624] mb-1.5">רמת סיכון / מצוקה למטופל ולסביבה</label>
+            <select id="ctx-severity" onchange="updateState()" class="w-full rounded-xl border border-stone-300 bg-[#F9F7F3] px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#4A6359]">
+              <option value="קלה - אי נוחות ללא סיכון">קלה - אי נוחות ללא סיכון</option>
+              <option value="בינונית - פוגע באיכות החיים ובטיפול" selected>בינונית - פוגע באיכות החיים ובטיפול</option>
+              <option value="חמורה - מצוקה קשה או סכנה בטיחותית">חמורה - מצוקה קשה או סכנה בטיחותית</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mt-4">
+          <label class="block text-sm font-medium text-[#232624] mb-1.5">תיאור קצר של האירוע וטריגרים שנצפו (לפני, בזמן ואחרי - ABC)</label>
+          <textarea id="ctx-notes" rows="2" oninput="updateState()" placeholder="לדוגמה: מתנגד פיזית ומילולית בעת כניסה למקלחת בשעות הערב, נרגע כאשר משמיעים מוזיקה מוכרת..." class="w-full rounded-xl border border-stone-300 bg-[#F9F7F3] px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#4A6359]"></textarea>
+        </div>
+      </div>
+
+      <div class="flex justify-end">
+        <button onclick="goToStep(2)" class="px-6 py-3 rounded-xl sage-bg sage-bg-hover text-white font-medium text-sm transition flex items-center gap-2 shadow-sm">
+          <span>המשך לשלב 2: בירור גורמים הפיכים</span>
+          <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== שלב 2: INVESTIGATE ==================== -->
+    <section id="step-2" class="step-section hidden space-y-6">
+      <div class="bg-white border gold-border rounded-2xl p-5 sm:p-7 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-4 border-b border-stone-200/70">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-[#232624]">2. חקירה ובירור גורמים הפיכים (Investigate)</h2>
+            <p class="text-sm text-[#585E5A] mt-1">
+              ב-80%-90% מהמקרים, התנהגות מאתגרת בדמנציה היא ביטוי של <strong>צורך לא מסופק, כאב או מצב רפואי הפיך</strong>. סמנו גורמים שנבדקו או זוהו:
+            </p>
+          </div>
+          <button onclick="openModal('painad')" class="px-3.5 py-2 rounded-xl pill-bg sage-text text-xs font-medium hover:bg-[#E5DEC9] transition shrink-0">
+            פתח אומדן כאב PAINAD &larr;
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="causes-container">
+          <!-- יאוכלס דינמית לפי קטגוריות: רפואי/גופני, תרופתי, סביבתי/חושי, רגשי/צרכים -->
+        </div>
+      </div>
+
+      <div class="flex justify-between">
+        <button onclick="goToStep(1)" class="px-5 py-3 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 text-[#232624] font-medium text-sm transition">
+          &rarr; חזרה לשלב 1
+        </button>
+        <button onclick="goToStep(3)" class="px-6 py-3 rounded-xl sage-bg sage-bg-hover text-white font-medium text-sm transition flex items-center gap-2 shadow-sm">
+          <span>המשך לשלב 3: בניית תוכנית התערבות</span>
+          <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== שלב 3: CREATE ==================== -->
+    <section id="step-3" class="step-section hidden space-y-6">
+      <!-- קו ראשון: התערבויות לא-תרופתיות -->
+      <div class="bg-white border gold-border rounded-2xl p-5 sm:p-7 shadow-sm">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EEF3F0] sage-text text-xs font-semibold mb-2">
+          קו טיפול ראשון (המלצת NICE & GRS)
+        </div>
+        <h2 class="text-xl sm:text-2xl font-bold text-[#232624] mb-1">3. בניית תוכנית התערבות לא-תרופתית (Create)</h2>
+        <p class="text-sm text-[#585E5A] mb-5">
+          המערכת התאימה עבורך המלצות ממוקדות בהתאם להתנהגויות ולגורמים שסימנת בשלבים הקודמים. סמנו את ההתערבויות שייכללו בתוכנית הטיפול:
+        </p>
+
+        <!-- המלצות מותאמות אישית -->
+        <div id="dynamic-recommendations" class="space-y-4">
+          <!-- יאוכלס דינמית -->
+        </div>
+      </div>
+
+      <!-- קו שני: שיקול דעת תרופתי מושכל -->
+      <div class="bg-white border gold-border rounded-2xl p-5 sm:p-7 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold mb-2">
+              קו טיפול שני &bull; שיקול דעת קליני מחמיר
+            </span>
+            <h3 class="text-xl font-bold text-[#232624]">פאנל התערבות תרופתית מושכלת (Pharmacotherapy)</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 cursor-pointer bg-[#F9F7F3] px-3.5 py-2 rounded-xl border border-stone-200">
+            <input type="checkbox" id="enable-pharma" onchange="togglePharmaPanel()" class="w-4 h-4 accent-[#4A6359]">
+            <span class="text-sm font-medium text-[#232624]">הצג אפשרויות טיפול תרופתי</span>
+          </label>
+        </div>
+
+        <!-- אזהרת בטיחות קבועה (Black Box & Beers Criteria) -->
+        <div class="bg-amber-50/80 border border-amber-200/90 rounded-xl p-4 text-sm text-amber-950 space-y-1.5">
+          <div class="font-bold flex items-center gap-2 text-amber-900">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span>עקרונות בטיחות חיוניים (FDA Black Box & AGS Beers Criteria):</span>
+          </div>
+          <ul class="list-disc list-inside text-xs sm:text-sm space-y-1 text-amber-900/90 pr-1">
+            <li>טיפול תרופתי יישקל <strong>אך ורק</strong> במצוקה קשה, פסיכוזה מסכנת, תוקפנות חמורה או כישלון מתועד של התערבויות לא-תרופתיות.</li>
+            <li><strong>אזהרת קופסה שחורה (Black Box Warning):</strong> תרופות אנטי-פסיכוטיות במטופלים עם דמנציה קשורות לעלייה בסיכון לתמותה (פי 1.6-1.7) ולאירועים מוחיים (CVA).</li>
+            <li><strong>תרופות שיש להימנע מהן (Beers Criteria):</strong> בנזודיאזפינים (סיכון לנפילות, החמרת בלבול ודליריום), תרופות אנטיכולינרגיות (כגון Amitriptyline, Hydroxyzine), ו-Haloperidol כקו ראשון בדמנציה (בפרט ב-Lewy Body).</li>
+            <li>עקרון <strong>Start Low, Go Slow</strong> והגדרת מועד מראש לניסיון הפחתה/הפסקה (<strong>Deprescribing</strong>) תוך 4 עד 12 שבועות.</li>
+          </ul>
+        </div>
+
+        <!-- אפשרויות תרופתיות נפתחות -->
+        <div id="pharma-options-panel" class="hidden mt-5 pt-5 border-t border-stone-200 space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="pharma-cards">
+            <!-- יאוכלס דינמית -->
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-between">
+        <button onclick="goToStep(2)" class="px-5 py-3 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 text-[#232624] font-medium text-sm transition">
+          &rarr; חזרה לשלב 2
+        </button>
+        <button onclick="goToStep(4)" class="px-6 py-3 rounded-xl sage-bg sage-bg-hover text-white font-medium text-sm transition flex items-center gap-2 shadow-sm">
+          <span>המשך לשלב 4: הערכה וסיכום קליני</span>
+          <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== שלב 4: EVALUATE & EXPORT ==================== -->
+    <section id="step-4" class="step-section hidden space-y-6">
+      <div class="bg-white border gold-border rounded-2xl p-5 sm:p-7 shadow-sm no-print">
+        <h2 class="text-xl sm:text-2xl font-bold text-[#232624] mb-1">4. הערכה, מדדי מעקב והפקת סיכום קליני (Evaluate)</h2>
+        <p class="text-sm text-[#585E5A] mb-5">הגדירו את תוכנית המעקב והעריכו את יעילות ההתערבות, ולאחר מכן הפיקו סיכום מובנה לתיק הרפואי:</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-[#232624] mb-1.5">מועד הערכה מחודשת (Follow-up)</label>
+            <select id="eval-timeframe" onchange="generateClinicalSummary()" class="w-full rounded-xl border border-stone-300 bg-[#F9F7F3] px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#4A6359]">
+              <option value="תוך 24-48 שעות (מעקב צמוד / חשד לדליריום)">תוך 24-48 שעות (מעקב צמוד)</option>
+              <option value="תוך שבוע אחד" selected>תוך שבוע אחד</option>
+              <option value="תוך שבועיים">תוך שבועיים</option>
+              <option value="תוך 4 שבועות (כולל שקילת Deprescribing)">תוך 4 שבועות (כולל שקילת Deprescribing)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-[#232624] mb-1.5">יעד הצלחה קליני מוגדר</label>
+            <select id="eval-goal" onchange="generateClinicalSummary()" class="w-full rounded-xl border border-stone-300 bg-[#F9F7F3] px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#4A6359]">
+              <option value="הפחתה של 50% ומעלה בתדירות ועוצמת האירועים">הפחתה של 50% ומעלה בתדירות ועוצמת האירועים</option>
+              <option value="שיתוף פעולה רגוע בטיפול אישי (רחצה/הלבשה)">שיתוף פעולה רגוע בטיפול אישי (רחצה/הלבשה)</option>
+              <option value="רצף שינה לילי של 5-6 שעות ללא אי-שקט">רצף שינה לילי של 5-6 שעות ללא אי-שקט</option>
+              <option value="היעדר סכנה עצמית או סביבתית וירידה במצוקה">היעדר סכנה עצמית או סביבתית וירידה במצוקה</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-[#232624] mb-1.5">גורם אחראי / הדרכת מטפלים</label>
+            <input type="text" id="eval-owner" oninput="generateClinicalSummary()" value="אחות מומחית קלינית / צוות סיעודי ובני משפחה" class="w-full rounded-xl border border-stone-300 bg-[#F9F7F3] px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#4A6359]">
+          </div>
+        </div>
+      </div>
+
+      <!-- תיבת סיכום קליני מוכן להעתקה והדפסה -->
+      <div id="print-area" class="bg-white border gold-border rounded-2xl p-5 sm:p-7 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-stone-200">
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-[#232624]">סיכום הערכה ותוכנית התערבות קלינית (מודל DICE)</h3>
+            <p class="text-xs text-[#585E5A]">טקסט מובנה המותאם להדבקה ישירה ברשומה הרפואית (EMR) או להדפסה</p>
+          </div>
+          <div class="flex items-center gap-2.5 no-print">
+            <button onclick="copySummary()" class="px-4 py-2.5 rounded-xl sage-bg sage-bg-hover text-white text-sm font-medium transition flex items-center gap-2 shadow-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+              <span>העתק סיכום לתיק הרפואי</span>
+            </button>
+            <button onclick="window.print()" class="px-4 py-2.5 rounded-xl border border-[#4A6359] sage-text hover:bg-[#EEF3F0] text-sm font-medium transition flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+              <span>הדפס / שמור כ-PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <textarea id="clinical-summary-output" rows="16" class="w-full rounded-xl border border-stone-200 bg-[#FCFBF9] p-4 text-sm text-[#232624] leading-relaxed font-normal focus:outline-none focus:border-[#4A6359]"></textarea>
+      </div>
+
+      <div class="flex justify-start no-print">
+        <button onclick="goToStep(3)" class="px-5 py-3 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 text-[#232624] font-medium text-sm transition">
+          &rarr; חזרה לשלב 3
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- הודעת Toast להעתקה -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-[#232624] text-white px-5 py-3 rounded-full text-sm shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+    הסיכום הקליני הועתק ללוח בהצלחה
+  </div>
+
+  <!-- ==================== מודאל כלים קליניים (CAM & PAINAD) ==================== -->
+  <div id="clinical-modal" class="fixed inset-0 bg-black/40 backdrop-blur-xs hidden items-center justify-center p-4 z-50 no-print">
+    <div class="bg-white border gold-border rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-xl">
+      <div class="flex items-center justify-between pb-3 border-b border-stone-200 mb-4">
+        <h3 id="modal-title" class="text-xl font-bold text-[#232624]">כלי אומדן קליני</h3>
+        <button onclick="closeModal()" class="p-1.5 rounded-lg hover:bg-stone-100 text-stone-500">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- תוכן CAM -->
+      <div id="modal-cam" class="hidden space-y-4 text-sm">
+        <p class="text-[#585E5A]">
+          אלגוריתם <strong>CAM (Confusion Assessment Method)</strong> לאבחון דליריום. אבחנה חיובית מחייבת קיום של <strong>קריטריון 1 + קריטריון 2</strong>, ובנוסף <strong>קריטריון 3 או קריטריון 4</strong>:
+        </p>
+        <div class="space-y-2.5">
+          <label class="flex items-start gap-3 p-3 rounded-xl border border-stone-200 bg-[#F9F7F3] cursor-pointer">
+            <input type="checkbox" id="cam-1" onchange="calcCAM()" class="mt-1 w-4 h-4 accent-[#4A6359]">
+            <div>
+              <div class="font-bold">1. הופעה חדה ומהלך תנודתי (Acute Onset & Fluctuating Course)</div>
+              <div class="text-xs text-[#585E5A]">האם חל שינוי חד במצב המנטלי לעומת קו הבסיס, והאם ההתנהגות משתנה לאורך היממה?</div>
+            </div>
+          </label>
+          <label class="flex items-start gap-3 p-3 rounded-xl border border-stone-200 bg-[#F9F7F3] cursor-pointer">
+            <input type="checkbox" id="cam-2" onchange="calcCAM()" class="mt-1 w-4 h-4 accent-[#4A6359]">
+            <div>
+              <div class="font-bold">2. הפרעת קשב וריכוז (Inattention)</div>
+              <div class="text-xs text-[#585E5A]">האם המטופל מתקשה למקד קשב, מוסח בקלות או מתקשה לעקוב אחר הנאמר?</div>
+            </div>
+          </label>
+          <label class="flex items-start gap-3 p-3 rounded-xl border border-stone-200 bg-[#F9F7F3] cursor-pointer">
+            <input type="checkbox" id="cam-3" onchange="calcCAM()" class="mt-1 w-4 h-4 accent-[#4A6359]">
+            <div>
+              <div class="font-bold">3. חשיבה לא מאורגנת (Disorganized Thinking)</div>
+              <div class="text-xs text-[#585E5A]">האם דיבורו של המטופל מבולבל, לא קוהרנטי, קופץ מנושא לנושא או לא הגיוני?</div>
+            </div>
+          </label>
+          <label class="flex items-start gap-3 p-3 rounded-xl border border-stone-200 bg-[#F9F7F3] cursor-pointer">
+            <input type="checkbox" id="cam-4" onchange="calcCAM()" class="mt-1 w-4 h-4 accent-[#4A6359]">
+            <div>
+              <div class="font-bold">4. שינוי במצב ההכרה (Altered Level of Consciousness)</div>
+              <div class="text-xs text-[#585E5A]">כל מצב שאינו ערנות תקינה: דריכות יתר (Hyperalert), ישנוניות (Lethargic), סטופור.</div>
+            </div>
+          </label>
+        </div>
+        <div id="cam-result" class="p-4 rounded-xl bg-stone-100 font-medium text-center">
+          סמנו את הממצאים שנצפו לקבלת תוצאת CAM
+        </div>
+      </div>
+
+      <!-- תוכן PAINAD -->
+      <div id="modal-painad" class="hidden space-y-4 text-sm">
+        <p class="text-[#585E5A]">
+          סולם <strong>PAINAD (Pain Assessment in Advanced Dementia)</strong> להערכת כאב במטופלים עם דמנציה מתקדמת המתקשים לבטא כאב מילולית (טווח 0-10):
+        </p>
+        <div class="space-y-3" id="painad-items">
+          <!-- יאוכלס דינמית -->
+        </div>
+        <div id="painad-result" class="p-4 rounded-xl bg-[#EEF3F0] sage-text font-bold text-center text-base">
+          ציון PAINAD כולל: 0 / 10 (אין עדות לכאב)
+        </div>
+      </div>
+
+      <div class="mt-5 pt-3 border-t border-stone-200 flex justify-end gap-2">
+        <button onclick="insertToolToSummary()" class="px-4 py-2 rounded-xl sage-bg text-white text-sm font-medium hover:opacity-95">
+          שלב תוצאה בסיכום הקליני
+        </button>
+        <button onclick="closeModal()" class="px-4 py-2 rounded-xl border border-stone-300 text-sm">
+          סגור
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== מאגר נתונים קליני (מבוסס DICE, NICE, GRS, Beers) ====================
+    const RED_FLAGS = [
+      { id: 'rf_acute', title: 'שינוי חד ומהיר בהתנהגות', desc: 'הופעה פתאומית תוך שעות עד ימים בודדים (חשד גבוה לדליריום)' },
+      { id: 'rf_fever', title: 'חום, צמרמורת או סימני זיהום', desc: 'שינוי במדדים חיוניים, דופק מהיר, קוצר נשימה או ירידה בסטורציה' },
+      { id: 'rf_danger', title: 'סכנה מיידית למטופל או לסביבה', desc: 'תוקפנות פיזית קשה, אובדנות או סכנת נפילה/פציעה מיידית' },
+      { id: 'rf_fall', title: 'נפילה או חבלת ראש לאחרונה', desc: 'חשד לדימום תוך-גולגולתי (Subdural Hematoma) או שבר' },
+      { id: 'rf_retention', title: 'אצירת שתן חריפה או עצירות קשה', desc: 'אי-שקט פתאומי, לחץ בבטן תחתונה או היעדר יציאות ממושך' },
+      { id: 'rf_medchange', title: 'שינוי תרופתי ב-72 השעות האחרונות', desc: 'התחלת תרופה חדשה, שינוי מינון או הפסקה פתאומית (גמילה)' }
+    ];
+
+    const BEHAVIORS = [
+      { id: 'agitation', title: 'אי-שקט ואגיטציה (Agitation)', desc: 'חוסר מנוחה מוטורי, צעקות, חזרתיות, עצבנות או מתח מתמשך' },
+      { id: 'aggression', title: 'תוקפנות מילולית או פיזית', desc: 'התנגדות תקיפה, דחיפה, נשיכה, קללות או איומים' },
+      { id: 'care_refusal', title: 'סירוב והתנגדות לטיפול אישי', desc: 'התנגדות לרחצה, החלפת בגדים/חיתול, נטילת תרופות או אכילה' },
+      { id: 'wandering', title: 'שיטוט וחיפוש (Wandering)', desc: 'הליכה חסרת מנוחה, ניסיונות יציאה מהבית/מחלקה, חיפוש דמות מהעבר' },
+      { id: 'psychosis', title: 'פסיכוזה: הזיות ומחשבות שווא', desc: 'חשדנות/פרנויה ("גונבים ממני"), ראיית דמויות או שמיעת קולות' },
+      { id: 'sundowning', title: 'הפרעות שינה ו-Sundowning', desc: 'החמרת בלבול ואי-שקט בשעות אחה"צ/ערב, היפוך יום ולילה' },
+      { id: 'depression', title: 'דיכאון, אפתיה וחרדה', desc: 'הסתגרות, ירידה בעניין וביוזמה, בכי, דאגנות יתר והיצמדות' }
+    ];
+
+    const REVERSIBLE_CAUSES = [
+      {
+        category: 'גורמים רפואיים וגופניים',
+        items: [
+          { id: 'c_pain', label: 'כאב לא מאובחן / לא מטופל (פרקים, שיניים, תנוחה, פצע)' },
+          { id: 'c_uti', label: 'זיהום בדרכי השתן (UTI) או זיהום נשימתי' },
+          { id: 'c_constip', label: 'עצירות, אצירת שתן או חוסר נוחות במערכת העיכול' },
+          { id: 'c_metab', label: 'התייבשות, היפוגליקמיה או הפרעה באלקטרוליטים' }
+        ]
+      },
+      {
+        category: 'גורמים תרופתיים (Beers Criteria)',
+        items: [
+          { id: 'c_antichol', label: 'עומס אנטיכולינרגי (תרופות לשינה, שלפוחית, אלרגיה, נוגדי דיכאון ישנים)' },
+          { id: 'c_poly', label: 'ריבוי תרופות (Polypharmacy) או אינטראקציות בין-תרופתיות' },
+          { id: 'c_sedative', label: 'תגובה פרדוקסלית לבנזודיאזפינים או אופיואידים' }
+        ]
+      },
+      {
+        category: 'גורמים סביבתיים וחושיים',
+        items: [
+          { id: 'c_sensory', label: 'ליקוי שמיעה או ראייה לא מתוקן (מכשיר שמיעה/משקפיים חסרים)' },
+          { id: 'c_overstim', label: 'גירוי יתר (רעש, טלוויזיה חזקה, ריבוי אנשים, תאורה מסנוורת)' },
+          { id: 'c_understim', label: 'תת-גירוי, שעמום והיעדר סדר יום מובנה' }
+        ]
+      },
+      {
+        category: 'צרכים בסיסיים וגורמים רגשיים',
+        items: [
+          { id: 'c_basic', label: 'רעב, צמא, עייפות או חוסר נוחות תרמית (קור/חום)' },
+          { id: 'c_comm', label: 'גישת תקשורת מעמתת (ויכוח, תיקון המציאות, קצב מהיר מדי)' },
+          { id: 'c_fear', label: 'תחושת אובדן שליטה, פחד, מבוכה או בדידות' }
+        ]
+      }
+    ];
+
+    const NON_PHARMA_LIBRARY = {
+      general: [
+        { id: 'np_validate', title: 'תקשורת תומכת ותיקוף רגשי (Validation)', desc: 'הימנעות מוויכוח או תיקון המציאות; מתן תוקף לרגש ("אני רואה שזה מלחיץ אותך") ומעבר להסחת דעת עדינה.' },
+        { id: 'np_routine', title: 'שמירה על שגרה צפויה וקצב רגוע', desc: 'פנייה בגובה העיניים, משפטים קצרים וברורים, מתן הנחיה אחת בכל פעם והימנעות מהפתעות.' },
+        { id: 'np_music', title: 'מוזיקה מותאמת אישית (Personalized Music)', desc: 'השמעת שירים מוכרים ואהובים מתקופת הבגרות הצעירה של המטופל להפחתת מתח וחרדה.' }
+      ],
+      agitation: [
+        { id: 'np_calm_env', title: 'הפחתת עומס חושי ויצירת מרחב שקט', desc: 'כיבוי רעשי רקע (טלוויזיה/רדיו רועש), עמעום תאורה חזקה והעברה לפינה שקטה ומוכרת.' },
+        { id: 'np_tactile', title: 'מגע מרגיע / פעילות ידיים (Fidget / Doll Therapy)', desc: 'עיסוי ידיים עדין, שמיכה כבדה או מתן חפץ מישוש/קיפול מגבות לתיעול אי-השקט המוטורי.' }
+      ],
+      aggression: [
+        { id: 'np_space', title: 'שמירה על מרחב אישי ודה-אסקלציה', desc: 'התרחקות צעד אחורה, שמירה על שפת גוף פתוחה ולא מאיימת, והפסקת הפעולה המעוררת התנגדות למספר דקות.' }
+      ],
+      care_refusal: [
+        { id: 'np_bathing', title: 'התאמת רחצה ללא מאבק (Person-Centered Bathing)', desc: 'שימוש במגבות חמות (Towel Bath) במקום מקלחת מלאה, כיסוי הגוף לשמירה על פרטיות, ומתן בחירה למטופל.' },
+        { id: 'np_timing_care', title: 'התאמת עיתוי הטיפול לשעות הערנות', desc: 'דחיית רחצה או החלפה לשעה שבה המטופל רגוע יותר, ושילוב מטפל קבוע ומוכר.' }
+      ],
+      wandering: [
+        { id: 'np_safe_walk', title: 'הליכה מלווה ומרחב שיטוט בטוח', desc: 'יצירת מסלול הליכה מעגלי ובטוח, נעליים יציבות, והצטרפות להליכה תוך שיחה מרגיעה במקום חסימה פיזית.' },
+        { id: 'np_camouflage', title: 'הסוואת דלתות יציאה ושילוט ברור', desc: 'הצבת שלט מכוון לשירותים/חדר שינה, והסוואת דלתות יציאה חיצוניות (וילון או מדבקת תמונה).' }
+      ],
+      psychosis: [
+        { id: 'np_reassure', title: 'הרגעה מבלי לאשר או להפריך את ההזיה', desc: 'הימנעות מוויכוח ("אין פה אף אחד"), ובמקום זאת מתן ביטחון: "אני כאן איתך, המקום הזה בטוח ומוגן".' },
+        { id: 'np_lighting', title: 'ביטול צללים והשתקפויות מטעות', desc: 'שיפור תאורה אחידה בחדר וכיסוי מראות או חלונות חשוכים העלולים ליצור אשליות ראייה.' }
+      ],
+      sundowning: [
+        { id: 'np_light', title: 'חשיפה לאור יום טבעי בבוקר והחשכה הדרגתית', desc: 'חשיפה לאור שמש/אור בהיר בשעות הבוקר לוויסות השעון הביולוגי, והפחתת גירויים משעה 16:00.' },
+        { id: 'np_afternoon_act', title: 'פעילות רגועה מובנית בשעות אחה"צ', desc: 'הימנעות משנת צהריים ממושכת, והצעת פעילות מוכרת בשעות אחה"צ (כמו אלבום תמונות או מוזיקה שקטה).' }
+      ],
+      depression: [
+        { id: 'np_reminiscence', title: 'טיפול בהעלאת זיכרונות (Reminiscence Therapy)', desc: 'עיון באלבומי תמונות משפחתיים, חפצים בעלי ערך היסטורי ושיחה על הישגים ותחומי עניין.' },
+        { id: 'np_meaningful', title: 'שילוב במשימות בעלות משמעות', desc: 'השתתפות בפעילות פשוטה המותאמת ליכולת (מיון, קיפול, השקיית עציצים) לחיזוק תחושת הערך.' }
+      ]
+    };
+
+    const PHARMA_OPTIONS = [
+      {
+        id: 'ph_ssri',
+        category: 'אגיטציה מתמשכת / דיכאון / חרדה',
+        drugs: 'Citalopram (10-20 מ"ג) או Sertraline (25-100 מ"ג)',
+        notes: 'קו ראשון תרופתי לאגיטציה כרונית ללא פסיכוזה מסכנת. יש לעקוב אחר הארכת מקטע QTc (ב-Citalopram מעל 20 מ"ג) והיפונתרמיה.'
+      },
+      {
+        id: 'ph_antipsychotic',
+        category: 'פסיכוזה קשה / תוקפנות מסכנת',
+        drugs: 'Risperidone (0.25-1 מ"ג/יום) או Quetiapine (12.5-50 מ"ג)',
+        notes: 'Risperidone מאושרת לטווח קצר בתוקפנות קשה בדמנציית אלצהיימר. בדמנציה עם גופיפי לוי (LBD) או פרקינסון – להעדיף Quetiapine ולהימנע מ-Risperidone/Haloperidol.'
+      },
+      {
+        id: 'ph_sleep',
+        category: 'הפרעות שינה חמורות',
+        drugs: 'Melatonin (2-5 מ"ג שחרור מושהה) או Trazodone (25-50 מ"ג)',
+        notes: 'יש למצות היגיינת שינה וחשיפה לאור יום תחילה. ב-Trazodone יש לעקוב אחר תת-לחץ דם תנוחתי וסיכון לנפילות.'
+      }
+    ];
+
+    const PAINAD_SCALE = [
+      {
+        domain: 'נשימה (ללא קשר לקוליות)',
+        options: [
+          { score: 0, text: '0 - נשימה תקינה' },
+          { score: 1, text: '1 - נשימה מאומצת לסירוגין / היפרוונטילציה קצרה' },
+          { score: 2, text: '2 - נשימה רועשת ומאומצת / נשימות Cheyne-Stokes' }
+        ]
+      },
+      {
+        domain: 'הפקת קולות שליליים (Negative Vocalization)',
+        options: [
+          { score: 0, text: '0 - אין' },
+          { score: 1, text: '1 - אנחות או גניחות מדי פעם / דיבור חלש ומוטרד' },
+          { score: 2, text: '2 - קריאות חוזרות ומוטרדות / גניחות רמות / בכי' }
+        ]
+      },
+      {
+        domain: 'הבעת פנים (Facial Expression)',
+        options: [
+          { score: 0, text: '0 - מחייכת או חסרת הבעה (רגועה)' },
+          { score: 1, text: '1 - עצובה, מפוחדת או מצח מכווץ' },
+          { score: 2, text: '2 - העווית פנים של כאב (Grimacing)' }
+        ]
+      },
+      {
+        domain: 'שפת גוף (Body Language)',
+        options: [
+          { score: 0, text: '0 - נינוחה ורפויה' },
+          { score: 1, text: '1 - מתוחה, הליכה עצבנית, חוסר מנוחה' },
+          { score: 2, text: '2 - נוקשה, אגרופים קמוצים, ברכיים משוכות, נרתעת או מכה' }
+        ]
+      },
+      {
+        domain: 'יכולת הרגעה (Consolability)',
+        options: [
+          { score: 0, text: '0 - אין צורך בהרגעה' },
+          { score: 1, text: '1 - ניתן להסיח את דעתו או להרגיעו בקול או במגע' },
+          { score: 2, text: '2 - לא ניתן להרגיעו, להסיח את דעתו או לנחמו' }
+        ]
+      }
+    ];
+
+    // ==================== מצב האפליקציה (State) ====================
+    const state = {
+      redFlags: new Set(),
+      behaviors: new Set(['agitation']),
+      causes: new Set(),
+      nonPharma: new Set(['np_validate', 'np_routine']),
+      pharma: new Set(),
+      camSummary: '',
+      painadSummary: ''
+    };
+
+    // ==================== אתחול ורינדור ====================
+    function init() {
+      renderRedFlags();
+      renderBehaviors();
+      renderCauses();
+      renderNonPharma();
+      renderPharma();
+      renderPainadModal();
+      generateClinicalSummary();
+    }
+
+    function renderRedFlags() {
+      const container = document.getElementById('red-flags-list');
+      container.innerHTML = RED_FLAGS.map(rf => `
+        <label class="cursor-pointer block">
+          <input type="checkbox" class="sr-only danger-check" ${state.redFlags.has(rf.id) ? 'checked' : ''} onchange="toggleSetItem('redFlags', '${rf.id}')">
+          <div class="p-3.5 rounded-xl border border-stone-200 bg-[#FCFBF9] hover:border-red-300 transition h-full flex items-start gap-3">
+            <div class="check-indicator w-5 h-5 rounded border border-stone-300 flex items-center justify-center text-xs shrink-0 mt-0.5">&#10003;</div>
+            <div>
+              <div class="font-semibold text-sm text-[#232624]">${rf.title}</div>
+              <div class="text-xs text-[#585E5A] mt-0.5">${rf.desc}</div>
+            </div>
+          </div>
+        </label>
+      `).join('');
+    }
+
+    function renderBehaviors() {
+      const container = document.getElementById('behaviors-list');
+      container.innerHTML = BEHAVIORS.map(b => `
+        <label class="cursor-pointer block">
+          <input type="checkbox" class="sr-only custom-check" ${state.behaviors.has(b.id) ? 'checked' : ''} onchange="toggleBehavior('${b.id}')">
+          <div class="p-4 rounded-xl border border-stone-200 bg-[#FCFBF9] hover:border-[#4A6359]/50 transition h-full flex items-start gap-3">
+            <div class="check-indicator w-5 h-5 rounded border border-stone-300 flex items-center justify-center text-xs shrink-0 mt-0.5">&#10003;</div>
+            <div>
+              <div class="font-semibold text-sm text-[#232624]">${b.title}</div>
+              <div class="text-xs text-[#585E5A] mt-1 leading-relaxed">${b.desc}</div>
+            </div>
+          </div>
+        </label>
+      `).join('');
+    }
+
+    function renderCauses() {
+      const container = document.getElementById('causes-container');
+      container.innerHTML = REVERSIBLE_CAUSES.map(group => `
+        <div class="bg-[#FCFBF9] border border-stone-200/80 rounded-xl p-4">
+          <h3 class="font-bold text-sm sage-text mb-3 pb-2 border-b border-stone-200/70">${group.category}</h3>
+          <div class="space-y-2.5">
+            ${group.items.map(item => `
+              <label class="flex items-start gap-2.5 cursor-pointer text-sm">
+                <input type="checkbox" class="mt-1 w-4 h-4 accent-[#4A6359] rounded" ${state.causes.has(item.id) ? 'checked' : ''} onchange="toggleSetItem('causes', '${item.id}')">
+                <span class="text-[#232624] leading-snug">${item.label}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderNonPharma() {
+      const container = document.getElementById('dynamic-recommendations');
+      let selectedList = [...NON_PHARMA_LIBRARY.general];
+
+      state.behaviors.forEach(bId => {
+        if (NON_PHARMA_LIBRARY[bId]) {
+          selectedList = selectedList.concat(NON_PHARMA_LIBRARY[bId]);
+        }
+      });
+
+      // הוספת המלצות ספציפיות אם סומנו גורמים חושיים או כאב
+      if (state.causes.has('c_sensory')) {
+        selectedList.push({
+          id: 'np_sensory_fix',
+          title: 'תיקון ליקויים חושיים מיידי',
+          desc: 'בדיקת תקינות סוללות במכשיר שמיעה, ניקוי משקפיים ושימוש במגבר קול אישי (Pocket Talker) בשיחה.'
+        });
+      }
+      if (state.causes.has('c_pain')) {
+        selectedList.push({
+          id: 'np_pain_treat',
+          title: 'טיפול בכאב כצעד ראשון (Empiric Analgesic Trial)',
+          desc: 'שקילת מתן משכך כאבים בטוח (כגון Paracetamol במינון קבוע) ומעקב אחר ירידה באי-השקט ההתנהגותי.'
+        });
+      }
+
+      container.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          ${selectedList.map(item => `
+            <label class="cursor-pointer block">
+              <input type="checkbox" class="sr-only custom-check" ${state.nonPharma.has(item.id) ? 'checked' : ''} onchange="toggleSetItem('nonPharma', '${item.id}')">
+              <div class="p-4 rounded-xl border border-stone-200 bg-[#FCFBF9] hover:border-[#4A6359]/50 transition h-full flex items-start gap-3">
+                <div class="check-indicator w-5 h-5 rounded border border-stone-300 flex items-center justify-center text-xs shrink-0 mt-0.5">&#10003;</div>
+                <div>
+                  <div class="font-semibold text-sm text-[#232624]">${item.title}</div>
+                  <div class="text-xs text-[#585E5A] mt-1 leading-relaxed">${item.desc}</div>
+                </div>
+              </div>
+            </label>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderPharma() {
+      const container = document.getElementById('pharma-cards');
+      container.innerHTML = PHARMA_OPTIONS.map(p => `
+        <label class="cursor-pointer block">
+          <input type="checkbox" class="sr-only custom-check" ${state.pharma.has(p.id) ? 'checked' : ''} onchange="toggleSetItem('pharma', '${p.id}')">
+          <div class="p-4 rounded-xl border border-stone-200 bg-[#FCFBF9] hover:border-amber-400 transition h-full flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full pill-bg sage-text">${p.category}</span>
+                <div class="check-indicator w-5 h-5 rounded border border-stone-300 flex items-center justify-center text-xs">&#10003;</div>
+              </div>
+              <div class="font-bold text-sm text-[#232624] mb-1.5">${p.drugs}</div>
+              <p class="text-xs text-[#585E5A] leading-relaxed">${p.notes}</p>
+            </div>
+          </div>
+        </label>
+      `).join('');
+    }
+
+    function renderPainadModal() {
+      const container = document.getElementById('painad-items');
+      container.innerHTML = PAINAD_SCALE.map((item, idx) => `
+        <div class="p-3 rounded-xl border border-stone-200 bg-[#F9F7F3]">
+          <div class="font-bold text-[#232624] mb-1.5">${idx + 1}. ${item.domain}</div>
+          <select id="painad-q-${idx}" onchange="calcPAINAD()" class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-xs sm:text-sm">
+            ${item.options.map(opt => `<option value="${opt.score}">${opt.text}</option>`).join('')}
+          </select>
+        </div>
+      `).join('');
+    }
+
+    // ==================== לוגיקה ואינטראקציה ====================
+    function toggleSetItem(setName, id) {
+      if (state[setName].has(id)) {
+        state[setName].delete(id);
+      } else {
+        state[setName].add(id);
+      }
+      updateRedFlagBanner();
+      if (setName === 'causes') renderNonPharma();
+      generateClinicalSummary();
+    }
+
+    function toggleBehavior(id) {
+      if (state.behaviors.has(id)) {
+        state.behaviors.delete(id);
+      } else {
+        state.behaviors.add(id);
+      }
+      renderNonPharma();
+      generateClinicalSummary();
+    }
+
+    function updateRedFlagBanner() {
+      const banner = document.getElementById('global-red-flag-banner');
+      if (state.redFlags.size > 0) {
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function togglePharmaPanel() {
+      const isChecked = document.getElementById('enable-pharma').checked;
+      const panel = document.getElementById('pharma-options-panel');
+      if (isChecked) {
+        panel.classList.remove('hidden');
+      } else {
+        panel.classList.add('hidden');
+        state.pharma.clear();
+        renderPharma();
+        generateClinicalSummary();
+      }
+    }
+
+    function goToStep(stepNum) {
+      document.querySelectorAll('.step-section').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`step-${stepNum}`).classList.remove('hidden');
+
+      document.querySelectorAll('.step-tab').forEach((tab, idx) => {
+        const current = idx + 1;
+        const badge = tab.querySelector('span');
+        const sub = tab.querySelector('div > div:first-child');
+        if (current === stepNum) {
+          tab.className = 'step-tab text-right p-3.5 rounded-xl border transition-all flex items-center gap-3 bg-[#4A6359] text-white border-[#4A6359] shadow-sm';
+          badge.className = 'w-7 h-7 rounded-full bg-white/20 flex items-center justify-center font-bold text-sm shrink-0';
+          sub.className = 'text-xs opacity-80';
+        } else {
+          tab.className = 'step-tab text-right p-3.5 rounded-xl border transition-all flex items-center gap-3 bg-white text-[#232624] gold-border hover:bg-[#F2EDE4]/50';
+          badge.className = 'w-7 h-7 rounded-full pill-bg sage-text flex items-center justify-center font-bold text-sm shrink-0';
+          sub.className = 'text-xs text-[#585E5A]';
+        }
+      });
+
+      if (stepNum === 4) generateClinicalSummary();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateState() {
+      generateClinicalSummary();
+    }
+
+    // ==================== אומדנים קליניים במודאל ====================
+    let activeModalType = '';
+
+    function openModal(type) {
+      activeModalType = type;
+      const modal = document.getElementById('clinical-modal');
+      const camDiv = document.getElementById('modal-cam');
+      const painadDiv = document.getElementById('modal-painad');
+      const title = document.getElementById('modal-title');
+
+      camDiv.classList.add('hidden');
+      painadDiv.classList.add('hidden');
+
+      if (type === 'cam') {
+        title.textContent = 'כלי אומדן לשלילת דליריום (CAM Algorithm)';
+        camDiv.classList.remove('hidden');
+        calcCAM();
+      } else {
+        title.textContent = 'סולם PAINAD להערכת כאב בדמנציה מתקדמת';
+        painadDiv.classList.remove('hidden');
+        calcPAINAD();
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('clinical-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function calcCAM() {
+      const c1 = document.getElementById('cam-1').checked;
+      const c2 = document.getElementById('cam-2').checked;
+      const c3 = document.getElementById('cam-3').checked;
+      const c4 = document.getElementById('cam-4').checked;
+      const resDiv = document.getElementById('cam-result');
+
+      const isPositive = c1 && c2 && (c3 || c4);
+      if (isPositive) {
+        resDiv.className = 'p-4 rounded-xl bg-red-100 text-red-900 font-bold text-center border border-red-300';
+        resDiv.textContent = 'תוצאת CAM חיובית (Positive): חשד גבוה לדליריום! נדרש בירור רפואי דחוף לגורם אורגני/תרופתי.';
+        state.camSummary = 'אומדן CAM חיובי (חשד גבוה לדליריום - הופנה לבירור רפואי דחוף)';
+      } else {
+        resDiv.className = 'p-4 rounded-xl bg-[#EEF3F0] sage-text font-medium text-center';
+        resDiv.textContent = 'תוצאת CAM שלילית (Negative): אינו עומד בקריטריונים מלאים לדליריום כעת.';
+        state.camSummary = 'אומדן CAM שלילי (נשלל דליריום חריף בעת הבדיקה)';
+      }
+    }
+
+    function calcPAINAD() {
+      let total = 0;
+      for (let i = 0; i < PAINAD_SCALE.length; i++) {
+        total += parseInt(document.getElementById(`painad-q-${i}`).value || '0', 10);
+      }
+      const resDiv = document.getElementById('painad-result');
+      let level = 'אין עדות לכאב';
+      if (total >= 1 && total <= 3) level = 'כאב קל';
+      else if (total >= 4 && total <= 6) level = 'כאב בינוני (נדרש טיפול משכך כאבים)';
+      else if (total >= 7) level = 'כאב חמור (נדרשת התערבות מיידית לשיכוך כאב)';
+
+      resDiv.textContent = `ציון PAINAD כולל: ${total} / 10 (${level})`;
+      state.painadSummary = `סולם כאב PAINAD: ${total}/10 (${level})`;
+    }
+
+    function insertToolToSummary() {
+      if (activeModalType === 'cam') calcCAM();
+      if (activeModalType === 'painad') calcPAINAD();
+      generateClinicalSummary();
+      closeModal();
+      showToast('תוצאת האומדן שולבה בסיכום הקליני');
+    }
+
+    // ==================== מחולל סיכום קליני ====================
+    function generateClinicalSummary() {
+      const today = new Date().toLocaleDateString('he-IL');
+      const timing = document.getElementById('ctx-timing').value;
+      const freq = document.getElementById('ctx-frequency').value;
+      const severity = document.getElementById('ctx-severity').value;
+      const notes = document.getElementById('ctx-notes').value.trim();
+      const timeframe = document.getElementById('eval-timeframe').value;
+      const goal = document.getElementById('eval-goal').value;
+      const owner = document.getElementById('eval-owner').value;
+
+      const selectedBehaviors = BEHAVIORS.filter(b => state.behaviors.has(b.id)).map(b => b.title);
+      const selectedRedFlags = RED_FLAGS.filter(r => state.redFlags.has(r.id)).map(r => r.title);
+
+      const allCauses = REVERSIBLE_CAUSES.flatMap(g => g.items);
+      const selectedCauses = allCauses.filter(c => state.causes.has(c.id)).map(c => c.label);
+
+      const allNonPharma = [
+        ...NON_PHARMA_LIBRARY.general,
+        ...Object.values(NON_PHARMA_LIBRARY).flat(),
+        { id: 'np_sensory_fix', title: 'תיקון ליקויים חושיים מיידי (שמיעה/ראייה)' },
+        { id: 'np_pain_treat', title: 'ניסיון טיפול אנלגטי בכאב (Empiric Analgesic Trial)' }
+      ];
+      // הסרת כפילויות לפי ID
+      const uniqueNonPharmaMap = new Map(allNonPharma.map(item => [item.id, item.title]));
+      const selectedNonPharmaTitles = Array.from(state.nonPharma)
+        .map(id => uniqueNonPharmaMap.get(id))
+        .filter(Boolean);
+
+      const selectedPharma = PHARMA_OPTIONS.filter(p => state.pharma.has(p.id)).map(p => `${p.drugs} (${p.category})`);
+
+      let lines = [];
+      lines.push(`הערכת BPSD ותוכנית התערבות קלינית (מודל DICE) | תאריך: ${today}`);
+      lines.push(`====================================================================`);
+
+      lines.push(`\n1. תיאור ההפרעה ההתנהגותית (DESCRIBE):`);
+      lines.push(`• תסמינים מרכזיים: ${selectedBehaviors.length ? selectedBehaviors.join(', ') : 'לא נבחרו'}`);
+      lines.push(`• הקשר ועיתוי אופייני: ${timing}`);
+      lines.push(`• תדירות ועוצמה: ${freq} | חומרה: ${severity}`);
+      if (notes) lines.push(`• תצפית קלינית וטריגרים (ABC): ${notes}`);
+
+      lines.push(`\n2. שלילת דליריום ובירור גורמים הפיכים (INVESTIGATE):`);
+      if (selectedRedFlags.length > 0) {
+        lines.push(`• [!] דגלים אדומים שזוהו (מחייבים בירור רפואי דחוף): ${selectedRedFlags.join('; ')}`);
+      } else {
+        lines.push(`• סינון דגלים אדומים: לא זוהו סימני אזהרה חריפים המחייבים פינוי מיידי.`);
+      }
+      if (state.camSummary) lines.push(`• ${state.camSummary}`);
+      if (state.painadSummary) lines.push(`• ${state.painadSummary}`);
+      lines.push(`• גורמים הפיכים שנבדקו / זוהו: ${selectedCauses.length ? selectedCauses.join('; ') : 'נשללו גורמים גופניים, תרופתיים וסביבתיים חריפים'}`);
+
+      lines.push(`\n3. תוכנית התערבות (CREATE):`);
+      lines.push(`• התערבויות לא-תרופתיות (קו ראשון):`);
+      if (selectedNonPharmaTitles.length) {
+        selectedNonPharmaTitles.forEach(t => lines.push(`  - ${t}`));
+      } else {
+        lines.push(`  - הדרכת מטפלים לתקשורת תומכת, שמירה על שגרה והתאמת סביבה.`);
+      }
+
+      if (selectedPharma.length > 0) {
+        lines.push(`• התערבות תרופתית (קו שני - לאחר מיצוי חלופות ודיון בסיכונים):`);
+        selectedPharma.forEach(p => lines.push(`  - ${p}`));
+        lines.push(`  - הנחיית בטיחות: מינון התחלתי נמוך (Start Low, Go Slow), מעקב תופעות לוואי והגדרת יעד להפסקת טיפול (Deprescribing).`);
+      } else {
+        lines.push(`• טיפול תרופתי: בשלב זה הוחלט להימנע מהוספת טיפול פסיכוטרופי ולהתמקד בהתערבות לא-תרופתית וטיפול בגורמים הפיכים.`);
+      }
+
+      lines.push(`\n4. הערכה ומעקב (EVALUATE):`);
+      lines.push(`• יעד הצלחה מוגדר: ${goal}`);
+      lines.push(`• מועד הערכה מחודשת: ${timeframe}`);
+      lines.push(`• גורם מוביל למעקב והדרכה: ${owner}`);
+
+      document.getElementById('clinical-summary-output').value = lines.join('\n');
+    }
+
+    function copySummary() {
+      const textarea = document.getElementById('clinical-summary-output');
+      textarea.select();
+      textarea.setSelectionRange(0, 99999);
+      document.execCommand('copy');
+      showToast('הסיכום הקליני הועתק ללוח בהצלחה');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      setTimeout(() => toast.classList.add('opacity-0'), 2800);
+    }
+
+    function resetAll() {
+      state.redFlags.clear();
+      state.behaviors = new Set(['agitation']);
+      state.causes.clear();
+      state.nonPharma = new Set(['np_validate', 'np_routine']);
+      state.pharma.clear();
+      state.camSummary = '';
+      state.painadSummary = '';
+      document.getElementById('ctx-notes').value = '';
+      document.getElementById('enable-pharma').checked = false;
+      document.getElementById('pharma-options-panel').classList.add('hidden');
+      updateRedFlagBanner();
+      init();
+      goToStep(1);
+      showToast('הנתונים אופסו להערכה חדשה');
+    }
+
+    window.onload = init;
+  </script>
+</body>
+</html>
