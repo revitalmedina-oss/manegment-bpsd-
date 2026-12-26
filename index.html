@@ -90,33 +90,45 @@
 
   <!-- כותרת ראשית וסרגל כלים מהיר -->
   <header class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-4 no-print">
-    <div class="bg-white/90 backdrop-blur-md border gold-border rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-      <div>
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full pill-bg sage-text text-xs font-medium mb-2">
-          <span class="w-2 h-2 rounded-full bg-[#B89B72]"></span>
-          <span>מערכת תומכת החלטות קליני (CDSS) &bull; מבוסס מודל DICE, NICE & Beers Criteria</span>
-        </div>
-        <h1 class="text-2xl sm:text-3xl font-bold text-[#232624]">
-          ניהול הפרעות התנהגות ופסיכולוגיות בדמנציה (BPSD)
-        </h1>
-        <p class="text-sm text-[#585E5A] mt-1">
-          כלי עזר מובנה לצוותים רפואיים, אחיות מומחיות בגריאטריה ומטפלים להערכה, שלילת גורמים הפיכים והתאמת התערבות
-        </p>
+    <div class="bg-white/90 backdrop-blur-md border gold-border rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col md:flex-row md:items-stretch gap-5">
+      <!-- תמונה ראשית מימין -->
+      <div class="w-full md:w-60 lg:w-72 shrink-0 overflow-hidden rounded-xl border gold-border shadow-sm bg-[#F2EDE4]">
+        <img
+          src="images/hero-bpsd-care.jpg"
+          alt="תקשורת קלינית מכילה ורגועה בניהול BPSD בדמנציה"
+          class="w-full h-48 md:h-full object-cover object-[50%_22%]"
+        />
       </div>
 
-      <!-- כפתורי כלים קליניים משלימים -->
-      <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-        <button onclick="openModal('cam')" class="px-3.5 py-2.5 rounded-xl border border-[#4A6359]/30 bg-[#F9F7F3] hover:bg-[#EEF3F0] sage-text text-xs sm:text-sm font-medium transition flex items-center gap-2">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          <span>אומדן דליריום (CAM)</span>
-        </button>
-        <button onclick="openModal('painad')" class="px-3.5 py-2.5 rounded-xl border border-[#4A6359]/30 bg-[#F9F7F3] hover:bg-[#EEF3F0] sage-text text-xs sm:text-sm font-medium transition flex items-center gap-2">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
-          <span>סולם כאב (PAINAD)</span>
-        </button>
-        <button onclick="resetAll()" class="px-3 py-2.5 rounded-xl border border-stone-200 hover:bg-stone-100 text-stone-600 text-xs sm:text-sm transition" title="איפוס נתונים">
-          איפוס
-        </button>
+      <!-- כותרת וכפתורי כלים קליניים משלימים -->
+      <div class="flex-1 flex flex-col justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full pill-bg sage-text text-xs font-medium mb-2">
+            <span class="w-2 h-2 rounded-full bg-[#B89B72]"></span>
+            <span>מערכת תומכת החלטות קליני (CDSS) &bull; מבוסס מודל DICE, NICE & Beers Criteria</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold text-[#232624]">
+            ניהול הפרעות התנהגות ופסיכולוגיות בדמנציה (BPSD)
+          </h1>
+          <p class="text-sm text-[#585E5A] mt-1">
+            כלי עזר מובנה לצוותים רפואיים, אחיות מומחיות בגריאטריה ומטפלים להערכה, שלילת גורמים הפיכים והתאמת התערבות
+          </p>
+        </div>
+
+        <!-- כפתורי כלים קליניים משלימים -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button onclick="openModal('cam')" class="px-3.5 py-2.5 rounded-xl border border-[#4A6359]/30 bg-[#F9F7F3] hover:bg-[#EEF3F0] sage-text text-xs sm:text-sm font-medium transition flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span>אומדן דליריום (CAM)</span>
+          </button>
+          <button onclick="openModal('painad')" class="px-3.5 py-2.5 rounded-xl border border-[#4A6359]/30 bg-[#F9F7F3] hover:bg-[#EEF3F0] sage-text text-xs sm:text-sm font-medium transition flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+            <span>סולם כאב (PAINAD)</span>
+          </button>
+          <button onclick="resetAll()" class="px-3 py-2.5 rounded-xl border border-stone-200 hover:bg-stone-100 text-stone-600 text-xs sm:text-sm transition" title="איפוס נתונים">
+            איפוס
+          </button>
+        </div>
       </div>
     </div>
   </header>
@@ -183,6 +195,26 @@
 
     <!-- ==================== שלב 1: DESCRIBE ==================== -->
     <section id="step-1" class="step-section space-y-6">
+      <!-- באנר חזותי לשלב 1 -->
+      <div class="bg-white/95 border gold-border rounded-2xl overflow-hidden shadow-sm flex flex-col md:flex-row items-stretch no-print">
+        <div class="flex-1 p-5 sm:p-6 flex flex-col justify-center">
+          <span class="inline-flex items-center gap-1.5 self-start px-3 py-1 rounded-full pill-bg sage-text text-xs font-semibold mb-2">
+            שלב D &bull; Describe
+          </span>
+          <h2 class="text-lg sm:text-xl font-bold text-[#232624]">הקשבה, תצפית מדויקת וזיהוי הקשר ההתנהגות</h2>
+          <p class="text-sm text-[#585E5A] mt-1 leading-relaxed">
+            תיאור קונקרטי של ההתנהגות יחד עם המטופל ובני המשפחה — מתי היא מופיעה, מה קדם לה ומה הרגיע אותה — הוא הבסיס לטיפול בטוח ומותאם אישית.
+          </p>
+        </div>
+        <div class="w-full md:w-72 lg:w-80 h-44 md:h-auto shrink-0 overflow-hidden bg-[#F2EDE4]">
+          <img
+            src="images/dice-step1-describe.jpg"
+            alt="הקשבה ותצפית קלינית משותפת עם מטופל ובן משפחה"
+            class="w-full h-full object-cover object-[50%_20%]"
+          />
+        </div>
+      </div>
+
       <!-- סינון דגלים אדומים -->
       <div class="bg-white border gold-border rounded-2xl p-5 sm:p-7 shadow-sm">
         <div class="flex items-center gap-2.5 mb-2">
@@ -255,6 +287,26 @@
 
     <!-- ==================== שלב 2: INVESTIGATE ==================== -->
     <section id="step-2" class="step-section hidden space-y-6">
+      <!-- באנר חזותי לשלב 2 -->
+      <div class="bg-white/95 border gold-border rounded-2xl overflow-hidden shadow-sm flex flex-col md:flex-row items-stretch no-print">
+        <div class="flex-1 p-5 sm:p-6 flex flex-col justify-center">
+          <span class="inline-flex items-center gap-1.5 self-start px-3 py-1 rounded-full pill-bg sage-text text-xs font-semibold mb-2">
+            שלב I &bull; Investigate
+          </span>
+          <h2 class="text-lg sm:text-xl font-bold text-[#232624]">חיפוש שיטתי אחר כאב, גורם רפואי או תרופתי הפיך</h2>
+          <p class="text-sm text-[#585E5A] mt-1 leading-relaxed">
+            לפני שמניחים שההתנהגות נובעת מהתקדמות הדמנציה, בודקים ביסודיות כאב סמוי, זיהום, עומס אנטיכולינרגי, ליקויי ראייה ושמיעה או חוסר נוחות בסיסי.
+          </p>
+        </div>
+        <div class="w-full md:w-72 lg:w-80 h-44 md:h-auto shrink-0 overflow-hidden bg-[#F2EDE4]">
+          <img
+            src="images/dice-step2-investigate.jpg"
+            alt="בירור קליני מובנה של גורמים הפיכים"
+            class="w-full h-full object-cover object-center"
+          />
+        </div>
+      </div>
+
       <div class="bg-white border gold-border rounded-2xl p-5 sm:p-7 shadow-sm">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-4 border-b border-stone-200/70">
           <div>
@@ -286,6 +338,26 @@
 
     <!-- ==================== שלב 3: CREATE ==================== -->
     <section id="step-3" class="step-section hidden space-y-6">
+      <!-- באנר חזותי לשלב 3 -->
+      <div class="bg-white/95 border gold-border rounded-2xl overflow-hidden shadow-sm flex flex-col md:flex-row items-stretch no-print">
+        <div class="flex-1 p-5 sm:p-6 flex flex-col justify-center">
+          <span class="inline-flex items-center gap-1.5 self-start px-3 py-1 rounded-full pill-bg sage-text text-xs font-semibold mb-2">
+            שלב C &bull; Create
+          </span>
+          <h2 class="text-lg sm:text-xl font-bold text-[#232624]">התערבות ממוקדת-אדם כקו טיפול ראשון</h2>
+          <p class="text-sm text-[#585E5A] mt-1 leading-relaxed">
+            שילוב תקשורת מתקפת, מוזיקה מוכרת, אלבומי זיכרונות והתאמת הסביבה מפחית מצוקה באופן בטוח — ורק במידת הצורך נשקל טיפול תרופתי זהיר.
+          </p>
+        </div>
+        <div class="w-full md:w-72 lg:w-80 h-44 md:h-auto shrink-0 overflow-hidden bg-[#F2EDE4]">
+          <img
+            src="images/dice-step3-create.jpg"
+            alt="התערבויות לא-תרופתיות: העלאת זיכרונות ומוזיקה מותאמת אישית"
+            class="w-full h-full object-cover object-[50%_22%]"
+          />
+        </div>
+      </div>
+
       <!-- קו ראשון: התערבויות לא-תרופתיות -->
       <div class="bg-white border gold-border rounded-2xl p-5 sm:p-7 shadow-sm">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EEF3F0] sage-text text-xs font-semibold mb-2">
@@ -352,6 +424,26 @@
 
     <!-- ==================== שלב 4: EVALUATE & EXPORT ==================== -->
     <section id="step-4" class="step-section hidden space-y-6">
+      <!-- באנר חזותי לשלב 4 -->
+      <div class="bg-white/95 border gold-border rounded-2xl overflow-hidden shadow-sm flex flex-col md:flex-row items-stretch no-print">
+        <div class="flex-1 p-5 sm:p-6 flex flex-col justify-center">
+          <span class="inline-flex items-center gap-1.5 self-start px-3 py-1 rounded-full pill-bg sage-text text-xs font-semibold mb-2">
+            שלב E &bull; Evaluate
+          </span>
+          <h2 class="text-lg sm:text-xl font-bold text-[#232624]">מעקב מתמשך, מדידת שיפור ושימור איכות החיים</h2>
+          <p class="text-sm text-[#585E5A] mt-1 leading-relaxed">
+            הגדרת יעד ברור ומועד הערכה מחודשת מאפשרת לבחון מה עבד בפועל, לתמוך במטפלים, ולשקול הפחתת תרופות (Deprescribing) בעת התייצבות.
+          </p>
+        </div>
+        <div class="w-full md:w-72 lg:w-80 h-44 md:h-auto shrink-0 overflow-hidden bg-[#F2EDE4]">
+          <img
+            src="images/dice-step4-evaluate.jpg"
+            alt="המשכיות טיפול, ביטחון ורווחה בסביבה שלווה"
+            class="w-full h-full object-cover object-[50%_22%]"
+          />
+        </div>
+      </div>
+
       <div class="bg-white border gold-border rounded-2xl p-5 sm:p-7 shadow-sm no-print">
         <h2 class="text-xl sm:text-2xl font-bold text-[#232624] mb-1">4. הערכה, מדדי מעקב והפקת סיכום קליני (Evaluate)</h2>
         <p class="text-sm text-[#585E5A] mb-5">הגדירו את תוכנית המעקב והעריכו את יעילות ההתערבות, ולאחר מכן הפיקו סיכום מובנה לתיק הרפואי:</p>
