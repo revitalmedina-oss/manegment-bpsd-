@@ -91,13 +91,19 @@
   <!-- כותרת ראשית וסרגל כלים מהיר -->
   <header class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-4 no-print">
     <div class="bg-white/90 backdrop-blur-md border gold-border rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col md:flex-row md:items-stretch gap-5">
-      <!-- תמונה ראשית מימין -->
-      <div class="w-full md:w-60 lg:w-72 shrink-0 overflow-hidden rounded-xl border gold-border shadow-sm bg-[#F2EDE4]">
-        <img
-          src="images/hero-bpsd-care.jpg"
-          alt="תקשורת קלינית מכילה ורגועה בניהול BPSD בדמנציה"
-          class="w-full h-48 md:h-full object-cover object-[50%_22%]"
-        />
+      <!-- תמונה ראשית מימין + קרדיט מעל התמונה -->
+      <div class="w-full md:w-64 lg:w-72 shrink-0 flex flex-col gap-2">
+        <div class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#F9F7F3] border gold-border text-xs text-[#232624] text-center shadow-2xs">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#4A6359] shrink-0"></span>
+          <span>נבנה ע״י <strong class="font-semibold">רויטל מדינה</strong> &bull; אחות מומחית בגריאטריה</span>
+        </div>
+        <div class="flex-1 overflow-hidden rounded-xl border gold-border shadow-sm bg-[#F2EDE4]">
+          <img
+            src="images/hero-bpsd-care.jpg"
+            alt="איור רך ואנושי של תקשורת קלינית מכילה בניהול BPSD בדמנציה"
+            class="w-full h-48 md:h-full object-cover object-center"
+          />
+        </div>
       </div>
 
       <!-- כותרת וכפתורי כלים קליניים משלימים -->
@@ -111,18 +117,12 @@
             ניהול הפרעות התנהגות ופסיכולוגיות בדמנציה (BPSD)
           </h1>
           <p class="text-sm text-[#585E5A] mt-1">
-            כלי עזר מובנה לצוותים רפואיים, אחיות מומחיות בגריאטריה ומטפלים להערכה, שלילת גורמים הפיכים והתאמת התערבות
+            כלי עזר מובנה לצוותים רפואיים, אחיות מומחיות בגריאטריה ובני משפחה להערכה, שלילת גורמים הפיכים והתאמת התערבות
           </p>
-          <div class="inline-flex items-center gap-2 mt-2.5 px-3.5 py-1.5 rounded-xl bg-[#F9F7F3] border gold-border text-xs sm:text-sm text-[#232624]">
-            <span class="w-2 h-2 rounded-full bg-[#4A6359]"></span>
-            <span class="font-semibold">רויטל מדינה</span>
-            <span class="gold-text">&bull;</span>
-            <span class="text-[#585E5A]">אחות מומחית קלינית בגריאטריה</span>
-          </div>
         </div>
 
-        <!-- כפתורי כלים קליניים משלימים -->
-        <div class="flex flex-wrap items-center gap-2.5">
+        <!-- כפתורי כלים קליניים משלימים (מוצגים במסלול צוות רפואי) -->
+        <div id="clinical-toolbar-buttons" class="flex flex-wrap items-center gap-2.5">
           <button onclick="openModal('cam')" class="px-3.5 py-2.5 rounded-xl border border-[#4A6359]/30 bg-[#F9F7F3] hover:bg-[#EEF3F0] sage-text text-xs sm:text-sm font-medium transition flex items-center gap-2">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             <span>אומדן דליריום (CAM)</span>
@@ -131,6 +131,10 @@
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
             <span>סולם כאב (PAINAD)</span>
           </button>
+          <button onclick="openModal('fast')" class="px-3.5 py-2.5 rounded-xl border border-[#4A6359]/30 bg-[#F9F7F3] hover:bg-[#EEF3F0] sage-text text-xs sm:text-sm font-medium transition flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+            <span>אומדן דמנציה (FAST)</span>
+          </button>
           <button onclick="resetAll()" class="px-3 py-2.5 rounded-xl border border-stone-200 hover:bg-stone-100 text-stone-600 text-xs sm:text-sm transition" title="איפוס נתונים">
             איפוס
           </button>
@@ -138,6 +142,34 @@
       </div>
     </div>
   </header>
+
+  <!-- בורר קהל יעד: צוות רפואי מול בני משפחה -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 mb-6 no-print" aria-label="בחירת מסלול">
+    <div class="bg-white/90 border gold-border rounded-2xl p-2 shadow-sm grid grid-cols-1 sm:grid-cols-2 gap-2">
+      <button onclick="setAudience('staff')" id="aud-staff" class="text-right px-4 py-3.5 rounded-xl transition-all flex items-center gap-3.5 bg-[#4A6359] text-white shadow-sm">
+        <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+        </div>
+        <div>
+          <div class="font-bold text-sm sm:text-base">מסלול לצוות רפואי וסיעודי</div>
+          <div class="text-xs opacity-85">מודל DICE מלא, אומדני CAM / PAINAD / FAST, שיקול תרופתי וסיכום לתיק הרפואי</div>
+        </div>
+      </button>
+
+      <button onclick="setAudience('family')" id="aud-family" class="text-right px-4 py-3.5 rounded-xl transition-all flex items-center gap-3.5 bg-[#F9F7F3] text-[#232624] hover:bg-[#F2EDE4]">
+        <div class="w-10 h-10 rounded-xl pill-bg sage-text flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+        </div>
+        <div>
+          <div class="font-bold text-sm sm:text-base">מדריך לבני משפחה ומטפלים</div>
+          <div class="text-xs text-[#585E5A]">כלים פשוטים ומרגיעים לבית, איך להגיב למצבים שכיחים ומתי לפנות לרופא</div>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== מסלול צוות רפואי (DICE) ==================== -->
+  <div id="staff-view">
 
   <!-- ניווט שלבי DICE -->
   <nav class="max-w-6xl mx-auto px-4 sm:px-6 mb-6 no-print">
@@ -511,6 +543,131 @@
       </div>
     </section>
   </main>
+  </div><!-- סוף מסלול צוות רפואי -->
+
+  <!-- ==================== מסלול לבני משפחה ומטפלים ==================== -->
+  <section id="family-view" class="hidden max-w-6xl mx-auto px-4 sm:px-6 pb-10 space-y-6">
+    <!-- באנר פתיחה רך ואנושי למשפחות -->
+    <div class="bg-white/95 border gold-border rounded-2xl overflow-hidden shadow-sm flex flex-col md:flex-row items-stretch">
+      <div class="flex-1 p-5 sm:p-7 flex flex-col justify-center">
+        <span class="inline-flex items-center gap-1.5 self-start px-3 py-1 rounded-full pill-bg sage-text text-xs font-semibold mb-2">
+          מדריך לבני משפחה ומטפלים עיקריים
+        </span>
+        <h2 class="text-xl sm:text-2xl font-bold text-[#232624]">אתם לא לבד — ההתנהגות היא הדרך של יקירכם לתקשר צורך</h2>
+        <p class="text-sm text-[#585E5A] mt-2 leading-relaxed">
+          אי-שקט, חזרתיות, חשדנות או התנגדות לרחצה אינם נעשים "דווקא" או מתוך כעס עליכם. ברוב הגדול של המקרים מדובר בביטוי לכאב, עייפות, פחד, בלבול או צורך גופני שלא הצליח לצאת במילים.
+        </p>
+      </div>
+      <div class="w-full md:w-80 lg:w-96 h-48 md:h-auto shrink-0 overflow-hidden bg-[#F2EDE4]">
+        <img
+          src="images/family-guide-hero.jpg"
+          alt="איור רך ואנושי של ליווי משפחתי חם ותומך"
+          class="w-full h-full object-cover object-center"
+        />
+      </div>
+    </div>
+
+    <!-- מתי פונים מיד לרופא או אחות -->
+    <div class="bg-red-50/75 border border-red-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+      <div class="flex items-center gap-2.5 mb-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+        <h3 class="text-lg sm:text-xl font-bold text-red-950">מתי חשוב לפנות מיד לרופא או לאחות?</h3>
+      </div>
+      <p class="text-sm text-red-900/85 mb-3">
+        אם הופיע אחד מהסימנים הבאים, ייתכן שמדובר במצב רפואי הפיך (כמו זיהום או בלבול חד) ולא בהחמרה של הדמנציה:
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-sm text-red-950">
+        <div class="bg-white/90 border border-red-200/70 rounded-xl p-3"><strong>שינוי פתאומי</strong> בהתנהגות או בערנות תוך שעות עד ימים ספורים</div>
+        <div class="bg-white/90 border border-red-200/70 rounded-xl p-3"><strong>חום, צמרמורת, שיעול</strong> או סימני דלקת בדרכי השתן</div>
+        <div class="bg-white/90 border border-red-200/70 rounded-xl p-3"><strong>נפילה או חבלת ראש</strong> לאחרונה, או חשד לכאב חדש</div>
+        <div class="bg-white/90 border border-red-200/70 rounded-xl p-3"><strong>עצירות קשה</strong> או קושי / הפסקה במתן שתן</div>
+        <div class="bg-white/90 border border-red-200/70 rounded-xl p-3"><strong>תרופה חדשה או שינוי מינון</strong> בימים האחרונים</div>
+        <div class="bg-white/90 border border-red-200/70 rounded-xl p-3"><strong>סכנה בטיחותית</strong> מיידית ליקירכם או לסובבים</div>
+      </div>
+    </div>
+
+    <!-- מדריך אינטראקטיבי: איך להגיב למצבים שכיחים בבית -->
+    <div class="bg-white border gold-border rounded-2xl p-5 sm:p-7 shadow-sm">
+      <h3 class="text-xl sm:text-2xl font-bold text-[#232624] mb-1">איך להגיב ברגע האמת? בחרו מצב שכיח בבית</h3>
+      <p class="text-sm text-[#585E5A] mb-4">לחצו על המצב שאתם חווים כדי לקבל הנחיות מעשיות, ברורות ומרגיעות:</p>
+
+      <div class="flex flex-wrap gap-2 mb-5" id="family-situation-tabs">
+        <!-- יאוכלס דינמית -->
+      </div>
+
+      <div id="family-situation-detail" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- יאוכלס דינמית -->
+      </div>
+    </div>
+
+    <!-- ארגז כלים מרגיע לבית (לא-תרופתי) -->
+    <div class="bg-white border gold-border rounded-2xl p-5 sm:p-7 shadow-sm">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EEF3F0] sage-text text-xs font-semibold mb-2">
+        קו ראשון מרגיע ובטוח בבית
+      </div>
+      <h3 class="text-xl sm:text-2xl font-bold text-[#232624] mb-4">ארגז כלים לא-תרופתי להרגעה וחיבור</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 text-sm">
+        <div class="p-4 rounded-xl bg-[#FCFBF9] border border-stone-200">
+          <div class="font-bold text-[#232624] mb-1">תיקוף רגשי (ולידציה)</div>
+          <p class="text-xs text-[#585E5A] leading-relaxed">הימנעו מוויכוח או מתיקון המציאות. תנו מקום לרגש ("אני רואה שאתה דואג, אני איתך כאן") ועברו בעדינות לנושא מרגיע.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-[#FCFBF9] border border-stone-200">
+          <div class="font-bold text-[#232624] mb-1">מוזיקה מוכרת מהעבר</div>
+          <p class="text-xs text-[#585E5A] leading-relaxed">השמעת שירים אהובים מגיל צעיר מרגיעה חרדה ואי-שקט תוך דקות, במיוחד לפני רחצה או בשעות אחר הצהריים.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-[#FCFBF9] border border-stone-200">
+          <div class="font-bold text-[#232624] mb-1">מסאז׳ ידיים ומגע עדין</div>
+          <p class="text-xs text-[#585E5A] leading-relaxed">עיסוי איטי של כפות הידיים עם קרם נעים יוצר תחושת ביטחון ומפחית מתח גופני וצעקות.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-[#FCFBF9] border border-stone-200">
+          <div class="font-bold text-[#232624] mb-1">ארומתרפיה וסביבה שקטה</div>
+          <p class="text-xs text-[#585E5A] leading-relaxed">ריח לבנדר עדין, כיבוי טלוויזיה רועשת ותאורה חמה ונעימה מסייעים להורדת עומס חושי.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-[#FCFBF9] border border-stone-200">
+          <div class="font-bold text-[#232624] mb-1">אלבום תמונות והעלאת זיכרונות</div>
+          <p class="text-xs text-[#585E5A] leading-relaxed">דפדוף משותף בתמונות משפחתיות ישנות מחזק תחושת שייכות, שמחה וקשר אישי.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-[#FCFBF9] border border-stone-200">
+          <div class="font-bold text-[#232624] mb-1">תעסוקת ידיים, בובות ושגרה</div>
+          <p class="text-xs text-[#585E5A] leading-relaxed">קיפול מגבות, מיון כפתורים, שמיכת מישוש או אחיזת בובה רכה נותנים משמעות ותעסוקה מרגיעה לידיים.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- הכנה לפגישה עם הצוות הרפואי + תמיכה במשפחה -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="lg:col-span-2 bg-white border gold-border rounded-2xl p-5 sm:p-6 shadow-sm space-y-3">
+        <h3 class="text-lg sm:text-xl font-bold text-[#232624]">יומן קצר לפגישה עם הרופא או האחות המומחית</h3>
+        <p class="text-xs sm:text-sm text-[#585E5A]">רשמו כמה שורות שיעזרו לצוות הרפואי לדייק את הטיפול ביקירכם, והעתיקו ישירות לוואטסאפ או לפגישה:</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input type="text" id="fam-what" placeholder="מה ההתנהגות שמפריעה ביותר? (למשל: אי-שקט בערב)" class="w-full rounded-xl border border-stone-300 bg-[#F9F7F3] px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#4A6359]">
+          <input type="text" id="fam-when" placeholder="מתי זה קורה בעיקר? (שעה / בזמן רחצה / בלילה)" class="w-full rounded-xl border border-stone-300 bg-[#F9F7F3] px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#4A6359]">
+        </div>
+        <textarea id="fam-helped" rows="2" placeholder="מה הרגיע או החמיר את המצב? האם היו כאב, עצירות, נפילה או שינוי תרופתי?" class="w-full rounded-xl border border-stone-300 bg-[#F9F7F3] px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#4A6359]"></textarea>
+        <div class="flex flex-wrap gap-2.5">
+          <button onclick="copyFamilyNotes()" class="px-4 py-2.5 rounded-xl sage-bg sage-bg-hover text-white text-sm font-medium transition shadow-sm">
+            העתק רישום להצגה לצוות הרפואי
+          </button>
+          <button onclick="setAudience('staff')" class="px-4 py-2.5 rounded-xl border border-[#4A6359]/40 sage-text hover:bg-[#EEF3F0] text-sm font-medium transition">
+            מעבר למסלול הצוות הרפואי &larr;
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-[#EEF3F0]/80 border border-[#4A6359]/25 rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col justify-between gap-3">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white sage-text text-xs font-semibold mb-2">חשוב לזכור</span>
+          <h3 class="text-lg font-bold text-[#232624]">שמרו גם על הכוחות שלכם</h3>
+          <p class="text-xs sm:text-sm text-[#585E5A] mt-2 leading-relaxed">
+            הטיפול באדם אהוב עם דמנציה הוא מרתון רגשי ופיזי. מותר להרגיש עייפות או תסכול, ומותר לבקש עזרה מבני משפחה, ממרכז יום, מקבוצות תמיכה (כגון עמותת עמדא) ומאחות מומחית בגריאטריה.
+          </p>
+        </div>
+        <div class="text-xs text-[#4A6359] font-medium pt-3 border-t border-[#4A6359]/15">
+          זכרו: אתם עושים עבודה משמעותית ואנושית מאין כמוה.
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- כותרת תחתונה וזכויות יוצרים -->
   <footer class="max-w-6xl mx-auto px-4 sm:px-6 pb-10">
@@ -586,6 +743,19 @@
         </div>
         <div id="painad-result" class="p-4 rounded-xl bg-[#EEF3F0] sage-text font-bold text-center text-base">
           ציון PAINAD כולל: 0 / 10 (אין עדות לכאב)
+        </div>
+      </div>
+
+      <!-- תוכן FAST -->
+      <div id="modal-fast" class="hidden space-y-4 text-sm">
+        <p class="text-[#585E5A]">
+          סולם <strong>FAST (Functional Assessment Staging Tool – Reisberg)</strong> לקביעת שלב הדמנציה התפקודי (שלבים 1 עד 7f). בחרו את השלב הגבוה ביותר המתאר את מצבו התפקודי העקבי של המטופל:
+        </p>
+        <div class="space-y-2 max-h-[48vh] overflow-y-auto pl-1" id="fast-items">
+          <!-- יאוכלס דינמית -->
+        </div>
+        <div id="fast-result" class="p-4 rounded-xl bg-[#EEF3F0] sage-text font-medium text-center">
+          בחרו את שלב ה-FAST המתאים לקבלת משמעות קלינית ושילוב בסיכום
         </div>
       </div>
 
@@ -764,6 +934,112 @@
       }
     ];
 
+    const FAST_STAGES = [
+      { stage: '1', group: 'תפקוד תקין', desc: 'אין ירידה קוגניטיבית או תפקודית סובייקטיבית או אובייקטיבית.', clinical: 'תפקוד תקין — ללא עדות לדמנציה.' },
+      { stage: '2', group: 'ירידה קלה מאוד (תואמת גיל)', desc: 'תלונות סובייקטיביות על שכחת מיקום חפצים או שמות, ללא הפרעה אובייקטיבית בולטת.', clinical: 'ירידה קוגניטיבית סובייקטיבית קלה — מעקב בלבד.' },
+      { stage: '3', group: 'ירידה קוגניטיבית קלה (MCI)', desc: 'קושי במשימות תעסוקתיות מורכבות, קושי במציאת דרכים למקומות חדשים, ירידה בארגון.', clinical: 'ירידה קוגניטיבית קלה (MCI) / תחילת דמנציה — הערכה קוגניטיבית ומעקב.' },
+      { stage: '4', group: 'דמנציה קלה', desc: 'קושי בניהול פעילויות מורכבות (IADL): ניהול כספים, קניות, תכנון ארוחה לאורחים וניהול תרופות.', clinical: 'דמנציה קלה — נדרשת תמיכה וליווי בניהול כספים ותרופות.' },
+      { stage: '5', group: 'דמנציה בינונית', desc: 'זקוק להנחיה בבחירת לבוש מתאים לעונה או לאירוע; עשוי ללבוש אותם בגדים ברצף.', clinical: 'דמנציה בינונית — צורך בהנחיה יומיומית והתאמת סביבה בטוחה.' },
+      { stage: '6a', group: 'דמנציה בינונית-חמורה (לבוש)', desc: 'קושי להתלבש כראוי ללא סיוע (כפתורים, שרוכים, סדר לבישה).', clinical: 'דמנציה בינונית-חמורה (6a) — פגיעה ב-ADL בסיסי; שכיחות גבוהה של BPSD, דגש על טיפול ללא מאבק.' },
+      { stage: '6b', group: 'דמנציה בינונית-חמורה (רחצה)', desc: 'קושי להתרחץ כראוי (כיוון מים, כניסה/יציאה, סירוב או תלות בסיוע).', clinical: 'דמנציה בינונית-חמורה (6b) — מומלץ יישום רחצה מותאמת-אדם (Person-Centered Bathing).' },
+      { stage: '6c', group: 'דמנציה בינונית-חמורה (שירותים)', desc: 'קושי במכניקת השימוש בשירותים (הדחה, ניגוב, סידור בגדים).', clinical: 'דמנציה בינונית-חמורה (6c) — ליווי יזום לשירותים, שילוט ברור ומניעת מבוכה.' },
+      { stage: '6d', group: 'דמנציה בינונית-חמורה (אי-שליטה בשתן)', desc: 'אי-שליטה על סוגר השתן (לעיתים קרובות או באופן קבוע).', clinical: 'דמנציה בינונית-חמורה (6d) — בירור זיהום/אצירה והתאמת לוח זמנים יזום לשירותים.' },
+      { stage: '6e', group: 'דמנציה בינונית-חמורה (אי-שליטה בצואה)', desc: 'אי-שליטה על סוגר הצואה באופן קבוע.', clinical: 'דמנציה בינונית-חמורה (6e) — מעקב יציאות, מניעת עצירות וטיפול עדין בעור.' },
+      { stage: '7a', group: 'דמנציה חמורה (ירידה בדיבור)', desc: 'יכולת דיבור מוגבלת ל-6 מילים מובנות או פחות ביום ממוצע.', clinical: 'דמנציה מתקדמת/חמורה (7a) — סף קליני לשקילת גישה פליאטיבית/תומכת, הערכת כאב ב-PAINAD והתמקדות בנוחות.' },
+      { stage: '7b', group: 'דמנציה חמורה (מילה בודדת)', desc: 'אוצר המילים המובן מצטמצם למילה בודדת אחת או פחות ביום.', clinical: 'דמנציה מתקדמת/חמורה (7b) — תקשורת לא-מילולית, מגע מרגיע, מוזיקה ושיכוך כאב.' },
+      { stage: '7c', group: 'דמנציה חמורה (אובדן ניידות)', desc: 'אובדן היכולת ללכת באופן עצמאי ללא סיוע פיזי.', clinical: 'דמנציה מתקדמת/חמורה (7c) — סף מובהק להוספיס/טיפול תומך, מניעת פצעי לחץ, הערכת כאב ונוחות.' },
+      { stage: '7d', group: 'דמנציה חמורה (אובדן ישיבה)', desc: 'אובדן היכולת לשבת זקוף ללא תמיכה.', clinical: 'דמנציה סופנית (7d) — טיפול תומך מלא, הושבה מרופדת, מניעת סבל ותיאום ציפיות עם המשפחה.' },
+      { stage: '7e', group: 'דמנציה חמורה (אובדן חיוך)', desc: 'אובדן היכולת לחייך.', clinical: 'דמנציה סופנית (7e) — מיקוד מלא בנוחות, נוכחות רגועה, מניעת כאב וליווי משפחתי.' },
+      { stage: '7f', group: 'דמנציה חמורה (אובדן החזקת ראש)', desc: 'אובדן היכולת להחזיק את הראש באופן עצמאי.', clinical: 'דמנציה סופנית (7f) — טיפול פליאטיבי מלא, הקלה על תסמינים וליווי תומך למשפחה.' }
+    ];
+
+    const FAMILY_SITUATIONS = [
+      {
+        id: 'fam_agitation',
+        title: 'אי-שקט, צעקות או חזרתיות',
+        doList: [
+          'פנו בגובה העיניים בקול שקט ואיטי והשתמשו במשפטים קצרים וברורים.',
+          'בדקו תחילה צורך בסיסי: כאב, צמא, רעב, צורך בשירותים, קור/חום או רעש סביבתי.',
+          'תנו תוקף לרגש ("אני רואה שקשה לך עכשיו, אני כאן איתך") והסיחו בעדינות עם מוזיקה אהובה או מסאז׳ ידיים.'
+        ],
+        avoidList: [
+          'להרים קול, למהר או לשאול "כבר עניתי לך על זה עשר פעמים!"',
+          'להתווכח על עובדות או לנסות לשכנע בהיגיון כשהאדם נסער.',
+          'להשאיר טלוויזיה רועשת או ריבוי אנשים בחדר בזמן אי-שקט.'
+        ]
+      },
+      {
+        id: 'fam_bathing',
+        title: 'התנגדות למקלחת או להלבשה',
+        doList: [
+          'חממו את החדר מראש, שמרו על פרטיות וכיסוי הגוף במגבת חמה.',
+          'בחרו שעה ביום שבה יקירכם רגוע יותר, והשמיעו מוזיקה אהובה ברקע.',
+          'אם יש התנגדות עזה — עצרו ל-10 דקות או החליפו ברחצה עדינה עם מגבות חמות במיטה (אין חובה להתקלח כל יום).'
+        ],
+        avoidList: [
+          'להיכנס למאבק כוח פיזי או להפתיע במגע קר או מים פתאומיים.',
+          'לתת הרבה הוראות בבת אחת ("תוריד חולצה, כנס, תשב, תרים יד").',
+          'להביך או לנזוף מול אחרים.'
+        ]
+      },
+      {
+        id: 'fam_sundowning',
+        title: 'בלבול ואי-שקט בשעות הערב',
+        doList: [
+          'הקפידו על חשיפה לאור יום טבעי בבוקר ופעילות נעימה בשעות היום.',
+          'הדליקו תאורה נעימה ואחידה כבר לפני השקיעה כדי למנוע צללים מפחידים.',
+          'הורידו קצב משעה 16:00: פעילות רגועה כמו אלבום תמונות, מוזיקה שקטה וכוס משקה חם ללא קפאין.'
+        ],
+        avoidList: [
+          'שינה ארוכה מדי בשעות אחר הצהריים או קפאין/סוכר רב לקראת הערב.',
+          'ביקורים עמוסים, חדשות רועשות או משימות מעייפות בשעות הערב.',
+          'חדר חשוך למחצה היוצר השתקפויות מבלבלות בחלונות ומראות.'
+        ]
+      },
+      {
+        id: 'fam_suspicion',
+        title: 'חשדנות, האשמות או הזיות',
+        doList: [
+          'הקשיבו בלי להיעלב אישית — החשדנות נובעת מחוסר ביטחון ושכחה, לא מחוסר אמון בכם.',
+          'הרגיעו את הפחד ("אני כאן איתך, המקום הזה בטוח, נעזור לך למצוא את הארנק").',
+          'בדקו אם יש צללים, מראות או ליקויי ראייה/שמיעה שמעוררים בלבול (האם המשקפיים ומכשיר השמיעה נקיים ובמקום?).'
+        ],
+        avoidList: [
+          'להתווכח ("אף אחד לא גנב לך!" או "אין פה אף אחד, את מדמיינת").',
+          'לצחוק, לבטל את הפחד או לאשר הזיה שמפחידה את המטופל.',
+          'להיעלב ולהתרחק בכעס — זה מגביר את החרדה.'
+        ]
+      },
+      {
+        id: 'fam_wandering',
+        title: 'שיטוט ורצון לצאת מהבית',
+        doList: [
+          'הצטרפו להליכה לרגע בחיוך והקשיבו לאן יקירכם מרגיש שהוא צריך להגיע ("ללכת לעבודה" / "הביתה לאמא").',
+          'הציעו פעילות בטוחה והסחת דעת נעימה ("בוא נשב רגע לשתות תה ואחר כך נראה").',
+          'דאגו לנעליים יציבות, מסלול הליכה פנוי ממכשולים, שילוט ברור לשירותים והגנה עדינה על דלת הכניסה.'
+        ],
+        avoidList: [
+          'לחסום פיזית את הדלת באגרסיביות או לצעוק "אסור לצאת!".',
+          'לקשור או להשאיר ללא השגחה כשהאדם מחפש לצאת.',
+          'להשאיר מעיל, מפתחות או תיק יציאה מול העיניים ליד הדלת.'
+        ]
+      },
+      {
+        id: 'fam_sadness',
+        title: 'עצב, בכי, הסתגרות וחרדה',
+        doList: [
+          'שבו ליד יקירכם בנוכחות שקטה ומחבקת, אחזו בידו ותנו תחושת קרבה וביטחון.',
+          'הציעו פעילות פשוטה המעניקה תחושת ערך: קיפול כביסה, השקיית עציץ, שירה משותפת או אלבום תמונות.',
+          'אם העצב, הירידה בתיאבון או הבכי נמשכים — עדכנו את הרופא או האחות המומחית לבדיקת דיכאון בר-טיפול.'
+        ],
+        avoidList: [
+          'להתעלם מהבכי או להגיד "אין לך סיבה להיות עצוב, הכול בסדר".',
+          'להציב משימות קשות מדי שיוצרות תחושת כישלון.',
+          'להשאיר את האדם לבד שעות ארוכות ללא גירוי אנושי.'
+        ]
+      }
+    ];
+
     // ==================== מצב האפליקציה (State) ====================
     const state = {
       redFlags: new Set(),
@@ -772,7 +1048,10 @@
       nonPharma: new Set(['np_validate', 'np_routine']),
       pharma: new Set(),
       camSummary: '',
-      painadSummary: ''
+      painadSummary: '',
+      fastSummary: '',
+      fastStage: '',
+      activeFamilySituation: 'fam_agitation'
     };
 
     // ==================== אתחול ורינדור ====================
@@ -783,6 +1062,8 @@
       renderNonPharma();
       renderPharma();
       renderPainadModal();
+      renderFastModal();
+      renderFamilySituations();
       generateClinicalSummary();
     }
 
@@ -910,6 +1191,119 @@
       `).join('');
     }
 
+    function renderFastModal() {
+      const container = document.getElementById('fast-items');
+      container.innerHTML = FAST_STAGES.map(item => `
+        <label class="flex items-start gap-3 p-3 rounded-xl border border-stone-200 bg-[#F9F7F3] hover:border-[#4A6359]/60 cursor-pointer transition">
+          <input type="radio" name="fast-stage" value="${item.stage}" ${state.fastStage === item.stage ? 'checked' : ''} onchange="calcFAST()" class="mt-1 w-4 h-4 accent-[#4A6359] shrink-0">
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-[#4A6359] text-white text-xs font-bold">שלב ${item.stage}</span>
+              <span class="font-bold text-[#232624]">${item.group}</span>
+            </div>
+            <div class="text-xs text-[#585E5A] mt-1 leading-relaxed">${item.desc}</div>
+          </div>
+        </label>
+      `).join('');
+    }
+
+    // ==================== מעבר בין צוות רפואי לבני משפחה ====================
+    function setAudience(mode) {
+      const staffView = document.getElementById('staff-view');
+      const familyView = document.getElementById('family-view');
+      const toolbar = document.getElementById('clinical-toolbar-buttons');
+      const btnStaff = document.getElementById('aud-staff');
+      const btnFamily = document.getElementById('aud-family');
+
+      if (mode === 'family') {
+        staffView.classList.add('hidden');
+        familyView.classList.remove('hidden');
+        toolbar.classList.add('hidden');
+
+        btnFamily.className = 'text-right px-4 py-3.5 rounded-xl transition-all flex items-center gap-3.5 bg-[#4A6359] text-white shadow-sm';
+        btnFamily.querySelector('div:first-child').className = 'w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0';
+        btnFamily.querySelector('div:last-child > div:last-child').className = 'text-xs opacity-85';
+
+        btnStaff.className = 'text-right px-4 py-3.5 rounded-xl transition-all flex items-center gap-3.5 bg-[#F9F7F3] text-[#232624] hover:bg-[#F2EDE4]';
+        btnStaff.querySelector('div:first-child').className = 'w-10 h-10 rounded-xl pill-bg sage-text flex items-center justify-center shrink-0';
+        btnStaff.querySelector('div:last-child > div:last-child').className = 'text-xs text-[#585E5A]';
+      } else {
+        familyView.classList.add('hidden');
+        staffView.classList.remove('hidden');
+        toolbar.classList.remove('hidden');
+
+        btnStaff.className = 'text-right px-4 py-3.5 rounded-xl transition-all flex items-center gap-3.5 bg-[#4A6359] text-white shadow-sm';
+        btnStaff.querySelector('div:first-child').className = 'w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0';
+        btnStaff.querySelector('div:last-child > div:last-child').className = 'text-xs opacity-85';
+
+        btnFamily.className = 'text-right px-4 py-3.5 rounded-xl transition-all flex items-center gap-3.5 bg-[#F9F7F3] text-[#232624] hover:bg-[#F2EDE4]';
+        btnFamily.querySelector('div:first-child').className = 'w-10 h-10 rounded-xl pill-bg sage-text flex items-center justify-center shrink-0';
+        btnFamily.querySelector('div:last-child > div:last-child').className = 'text-xs text-[#585E5A]';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderFamilySituations() {
+      const tabsContainer = document.getElementById('family-situation-tabs');
+      const detailContainer = document.getElementById('family-situation-detail');
+      if (!tabsContainer || !detailContainer) return;
+
+      tabsContainer.innerHTML = FAMILY_SITUATIONS.map(sit => {
+        const active = sit.id === state.activeFamilySituation;
+        return `
+          <button onclick="selectFamilySituation('${sit.id}')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border transition ${active ? 'bg-[#4A6359] text-white border-[#4A6359] shadow-xs' : 'bg-[#F9F7F3] text-[#232624] border-stone-200 hover:bg-[#EEF3F0]'}">
+            ${sit.title}
+          </button>
+        `;
+      }).join('');
+
+      const current = FAMILY_SITUATIONS.find(s => s.id === state.activeFamilySituation) || FAMILY_SITUATIONS[0];
+      detailContainer.innerHTML = `
+        <div class="p-4 sm:p-5 rounded-xl bg-[#EEF3F0]/80 border border-[#4A6359]/25">
+          <div class="font-bold text-sm sm:text-base sage-text mb-2.5 flex items-center gap-2">
+            <span>&#10003;</span>
+            <span>מה עוזר לעשות (${current.title})</span>
+          </div>
+          <ul class="space-y-2 text-xs sm:text-sm text-[#232624] list-disc list-inside leading-relaxed">
+            ${current.doList.map(item => `<li>${item}</li>`).join('')}
+          </ul>
+        </div>
+        <div class="p-4 sm:p-5 rounded-xl bg-amber-50/75 border border-amber-200/80">
+          <div class="font-bold text-sm sm:text-base text-amber-900 mb-2.5 flex items-center gap-2">
+            <span>&times;</span>
+            <span>ממה עדיף להימנע</span>
+          </div>
+          <ul class="space-y-2 text-xs sm:text-sm text-amber-950 list-disc list-inside leading-relaxed">
+            ${current.avoidList.map(item => `<li>${item}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+    }
+
+    function selectFamilySituation(id) {
+      state.activeFamilySituation = id;
+      renderFamilySituations();
+    }
+
+    function copyFamilyNotes() {
+      const what = (document.getElementById('fam-what').value || '').trim() || 'לא צוין';
+      const when = (document.getElementById('fam-when').value || '').trim() || 'לא צוין';
+      const helped = (document.getElementById('fam-helped').value || '').trim() || 'לא צוין';
+      const today = new Date().toLocaleDateString('he-IL');
+      const text = `תצפית משפחה לפגישה קלינית (${today}):\n• התנהגות מרכזית שנצפתה: ${what}\n• עיתוי / הקשר אופייני: ${when}\n• מה הרגיע / החמיר ושינויים נוספים: ${helped}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('הרישום הועתק בהצלחה — ניתן להדביק או לשלוח לצוות'));
+      } else {
+        const tmp = document.createElement('textarea');
+        tmp.value = text;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand('copy');
+        document.body.removeChild(tmp);
+        showToast('הרישום הועתק בהצלחה — ניתן להדביק או לשלוח לצוות');
+      }
+    }
+
     // ==================== לוגיקה ואינטראקציה ====================
     function toggleSetItem(setName, id) {
       if (state[setName].has(id)) {
@@ -989,19 +1383,25 @@
       const modal = document.getElementById('clinical-modal');
       const camDiv = document.getElementById('modal-cam');
       const painadDiv = document.getElementById('modal-painad');
+      const fastDiv = document.getElementById('modal-fast');
       const title = document.getElementById('modal-title');
 
       camDiv.classList.add('hidden');
       painadDiv.classList.add('hidden');
+      fastDiv.classList.add('hidden');
 
       if (type === 'cam') {
         title.textContent = 'כלי אומדן לשלילת דליריום (CAM Algorithm)';
         camDiv.classList.remove('hidden');
         calcCAM();
-      } else {
+      } else if (type === 'painad') {
         title.textContent = 'סולם PAINAD להערכת כאב בדמנציה מתקדמת';
         painadDiv.classList.remove('hidden');
         calcPAINAD();
+      } else if (type === 'fast') {
+        title.textContent = 'סולם FAST להערכת שלב הדמנציה (Reisberg)';
+        fastDiv.classList.remove('hidden');
+        calcFAST();
       }
 
       modal.classList.remove('hidden');
@@ -1048,9 +1448,29 @@
       state.painadSummary = `סולם כאב PAINAD: ${total}/10 (${level})`;
     }
 
+    function calcFAST() {
+      const checked = document.querySelector('input[name="fast-stage"]:checked');
+      const resDiv = document.getElementById('fast-result');
+      if (!checked) {
+        resDiv.className = 'p-4 rounded-xl bg-stone-100 text-[#585E5A] font-medium text-center';
+        resDiv.textContent = 'בחרו את שלב ה-FAST המתאים לקבלת משמעות קלינית ושילוב בסיכום';
+        return;
+      }
+      const found = FAST_STAGES.find(s => s.stage === checked.value);
+      if (!found) return;
+      state.fastStage = found.stage;
+      const isAdvanced = found.stage.startsWith('7');
+      resDiv.className = isAdvanced
+        ? 'p-4 rounded-xl bg-amber-50 text-amber-950 border border-amber-300 font-medium text-center'
+        : 'p-4 rounded-xl bg-[#EEF3F0] sage-text font-medium text-center';
+      resDiv.innerHTML = `<div class="font-bold text-base mb-1">שלב FAST ${found.stage} — ${found.group}</div><div class="text-xs sm:text-sm">${found.clinical}</div>`;
+      state.fastSummary = `אומדן שלב דמנציה FAST: שלב ${found.stage} (${found.group}) – ${found.clinical}`;
+    }
+
     function insertToolToSummary() {
       if (activeModalType === 'cam') calcCAM();
       if (activeModalType === 'painad') calcPAINAD();
+      if (activeModalType === 'fast') calcFAST();
       generateClinicalSummary();
       closeModal();
       showToast('תוצאת האומדן שולבה בסיכום הקליני');
@@ -1105,6 +1525,7 @@
       }
       if (state.camSummary) lines.push(`• ${state.camSummary}`);
       if (state.painadSummary) lines.push(`• ${state.painadSummary}`);
+      if (state.fastSummary) lines.push(`• ${state.fastSummary}`);
       lines.push(`• גורמים הפיכים שנבדקו / זוהו: ${selectedCauses.length ? selectedCauses.join('; ') : 'נשללו גורמים גופניים, תרופתיים וסביבתיים חריפים'}`);
 
       lines.push(`\n3. תוכנית התערבות (CREATE):`);
@@ -1154,6 +1575,8 @@
       state.pharma.clear();
       state.camSummary = '';
       state.painadSummary = '';
+      state.fastSummary = '';
+      state.fastStage = '';
       document.getElementById('ctx-notes').value = '';
       document.getElementById('enable-pharma').checked = false;
       document.getElementById('pharma-options-panel').classList.add('hidden');
